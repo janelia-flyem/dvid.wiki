@@ -1,5 +1,3 @@
-# Welcome to DVID
-
 DVID is a *distributed, versioned, image-oriented datastore* written to support 
 [Janelia Farm Research Center's](http://www.janelia.org) brain imaging, analysis and 
 visualization efforts.  
