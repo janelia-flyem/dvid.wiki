@@ -1,7 +1,8 @@
-[DVID Overview](Home)
-[Features](Features)
-[Philosophy](Philosophy)
-[Installation](Installation)
+Table of Contents
 
-User's Guide
-* [Simple Example](Simple-Example)
+* [DVID Overview](Home)
+* [Features](Features)
+* [Philosophy](Philosophy)
+* [Installation](Installation)
+* User's Guide
+  * [Simple Example](Simple-Example)
