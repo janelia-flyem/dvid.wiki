@@ -2,4 +2,8 @@ DVID is being developed as a tool for scientific research at Janelia.  Our workf
 
 ### Properties of data instances
 
-Data instances may have mutable properties such as "spatial extents" of a labelblk or "maximum label" of a labelvol.  When putting new data, it can be quite expensive to save these properties on every mutation of the underlying data instance.
+Data instances may have mutable properties such as "spatial extents" of a labelblk or "maximum label" of a labelvol.  When putting new data, it can be quite expensive to save these properties on every mutation of the underlying data instance or use transactions to guarantee the properties are transactionally committed with respect to data changes.
+
+DVID development should try to guarantee consistency.  If a trade-off is made, these should be documented here.
+
+* imageblk and labelblk Extents are not transactionally changed with new puts.
