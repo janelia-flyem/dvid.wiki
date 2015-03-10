@@ -8,4 +8,4 @@ Table of Contents
   * [Simple Example](Simple-Example)
 * Developer's Guide
   * [Go Documentation](https://godoc.org/github.com/janelia-flyem/dvid)
-  * [Fault Tolerance vs Performance](Fault-Tolerance)
+  * [Reliability Notes](Fault-Tolerance-vs-Performance)
