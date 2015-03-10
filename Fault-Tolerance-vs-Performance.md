@@ -4,6 +4,15 @@ DVID is being developed as a tool for scientific research at Janelia.  Our workf
 
 Data instances may have mutable properties such as "spatial extents" of a labelblk or "maximum label" of a labelvol.  When putting new data, it can be quite expensive to save these properties on every mutation of the underlying data instance or use transactions to guarantee the properties are transactionally committed with respect to data changes.
 
-DVID development should try to guarantee consistency.  If a trade-off is made, these should be documented here.
-
 * imageblk and labelblk Extents are not transactionally changed with new puts.
+
+Possible solutions:
+* Use same approach as MaxLabel in labelvol, i.e. thread-safe cache and persistence batched with associated mutations.
+
+### Synchronization of different data views
+
+Data instances can be synchronized and provide different views of the same data.  For example, a labelblk, labelvol, and labelsz instance could be synchronized so that changes to label voxels will set off changes in label sparse volumes and size indices.  These synchronizations currently are not transactional, so server failure while writing synchronized data (and before associated data is updated) can lead to an inconsistent state between these views.
+
+Possible solutions:
+* Redo changes that were made before server failure. (Current approach.)
+* Keep log that will allow reestablishment of consistency on server restart.
