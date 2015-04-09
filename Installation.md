@@ -33,7 +33,7 @@ For Linux, export your library path:
 
 For Mac, the library path is specified as DYLD_LIBRARY_PATH:
 
-    % export DYLD_LIBRARY_PATH=$BUILDEM_DIR/lib:$LD_LIBRARY_PATH
+    % export DYLD_LIBRARY_PATH=$BUILDEM_DIR/lib:$DYLD_LIBRARY_PATH
 
 In the above, we are saying to use the executables created in the $BUILDEM_DIR/bin directory first,
 which should include the DVID executable, and also use buildem-created libraries.
