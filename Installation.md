@@ -31,6 +31,9 @@ You'll want to set your environment variables like so:
     % export BUILDEM_DIR=/path/to/buildem/dir
     % export PATH=$BUILDEM_DIR/bin:$PATH
 
+    # For the next part, you need to use the Go version shown as part of CMakeLists.txt.
+    % export GOROOT=$BUILDEM_DIR/src/golang-1.4.2
+
 For Linux, export your library path:
 
     % export LD_LIBRARY_PATH=$BUILDEM_DIR/lib:$LD_LIBRARY_PATH
