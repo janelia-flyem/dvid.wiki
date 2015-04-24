@@ -14,7 +14,11 @@ Make sure you have the basic requirements:
 Before downloading DVID, setup the proper directory structure that adheres to 
 [Go standards](http://golang.org/doc/code.html) and clone the dvid repo:
 
-    % export GOPATH=/path/to/go/workspace
+    % echo "This is unnecessary if you already have are already using Go"
+    % mkdir $HOME/go
+    % export GOPATH=$HOME/go
+
+    % echo "Now we download the DVID repo into that Go workspace"
     % export DVIDSRC=$GOPATH/src/github.com/janelia-flyem/dvid
     % mkdir -p $DVIDSRC
     % cd $DVIDSRC
