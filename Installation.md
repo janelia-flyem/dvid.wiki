@@ -14,11 +14,12 @@ Make sure you have the basic requirements:
 Before downloading DVID, setup the proper directory structure that adheres to 
 [Go standards](http://golang.org/doc/code.html) and clone the dvid repo:
 
-    % echo "This is unnecessary if you already have are already using Go"
+    # This is unnecessary if you already have are already using Go.
+    # Make sure GOROOT is unset since we are building Go from source.
     % mkdir $HOME/go
     % export GOPATH=$HOME/go
 
-    % echo "Now we download the DVID repo into that Go workspace"
+    # Now we download the DVID repo into that Go workspace
     % export DVIDSRC=$GOPATH/src/github.com/janelia-flyem/dvid
     % mkdir -p $DVIDSRC
     % cd $DVIDSRC
@@ -30,9 +31,6 @@ You'll want to set your environment variables like so:
 
     % export BUILDEM_DIR=/path/to/buildem/dir
     % export PATH=$BUILDEM_DIR/bin:$PATH
-
-    # For the next part, you need to use the Go version shown as part of CMakeLists.txt.
-    % export GOROOT=$BUILDEM_DIR/src/golang-1.4.2
 
 For Linux, export your library path:
 
