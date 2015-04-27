@@ -8,7 +8,7 @@ Make sure you have the basic requirements:
 
 * C/C++ compiler
 * [CMake](http://www.cmake.org/cmake/resources/software.html)
-* [git](http://git-scm.com/downloads), versions newer than 1.7 are better.
+* [git](http://git-scm.com/downloads), version >= 1.8 is recommended (git 1.7 is known to have issues fetching some buildem and Go packages).
 * [mercurial](http://mercurial.selenic.com/)
 
 Before downloading DVID, setup the proper directory structure that adheres to 
