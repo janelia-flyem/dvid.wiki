@@ -1,3 +1,5 @@
+(Updated for refactor branch, soon to be merged into master...)
+
 In this example, we'll initialize a new datastore, create grayscale data,
 load some images, and then use a web browser to see the results.  Although this demo
 uses the command line, in the near future we'll likely deprecate all command line
@@ -41,7 +43,7 @@ associated with a particular alignment of images.  If the underlying image data 
 dramatically, e.g., through realignment, warping, etc, it should be given a separate repo.
 We create a new repo like so:
 
-    % dvid repos new
+    % dvid repos new Dataset1 "Dataset for testing DVID use"
 
 A hexadecimal string will be printed in response.  Repos are identified by the global UUID of
 its root version, usually printed and read in hexadecimal format (e.g., "c78a0").
@@ -59,13 +61,13 @@ Entering the above command will show the new repo but there are no data under it
 
 We can create an instance of a supported data type for the new repo:
 
-    % dvid repo c7 new grayscale8 mygrayscale
+    % dvid repo c7 new uint8blk grayscale
 
 Replace "c7" with the first two letters of whatever UUID was printed when you created a new repo.
 You can also see the UUIDs for repos by using the "dvid types" command.
 
 After adding new data, you can see the result via the "dvid types" command.  It will show new data
-named "mygrayscale" that is of grayscale8 data type.  DVID allows a variety of data types, each
+named "grayscale" that is of uint8blk data type.  DVID allows a variety of data types, each
 implemented by some code that determines that data type's commands, HTTP API, and method of storing
 and retrieving data.  The data type implementation is uniquely identified by the URL of that
 implementation's package or file.
@@ -75,9 +77,9 @@ implementation's package or file.
 Since each data type has its own set of commands and HTTP API, we need to know what's available
 from each type:
 
-    % dvid types grayscale8 help
+    % dvid types uint8blk help
 
-The above asks the grayscale8 data type implementation for its usage.  In the next step, we will
+The above asks the uint8blk data type implementation for its usage.  In the next step, we will
 use the "load local" command described in the help response.
 
 ### Loading some sample data
@@ -88,4 +90,4 @@ Download a
 You can either clone it using git or use the "Download ZIP" button on the right.  Once you've downloaded
 that 250 x 250 x 250 grayscale volume, enter the following:
 
-    % dvid node c7 mygrayscale load 100,100,2600 "/path/to/sample/*.png"
+    % dvid node c7 grayscale load 100,100,2600 "/path/to/sample/*.png"
