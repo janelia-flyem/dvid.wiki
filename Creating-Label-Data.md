@@ -12,7 +12,7 @@ The command above creates a new labelblk instance named "labels" at UUID c7.  Th
 
     % dvid repo c7 new labelvol bodies sync=labels
 
-The command above creates a new labelvol instance named "bodies" at UUID c7 and it is synced with the "bodies" instance we previously made.  The *labelvol* type allows us to get all voxels associated with particular labels as well as do merge and split operations on chosen labels.  
+The command above creates a new labelvol instance named "bodies" at UUID c7 and it is synced with the "labels" instance we previously made.  The *labelvol* type allows us to get all voxels associated with particular labels as well as do merge and split operations on chosen labels.  
 
 Note that our "labels" and "bodies" instances have reciprocal syncs so that changes in "labels" cause changes in "bodies" and vice versa.  Basically, the labels (labelblk type) and bodies (labelvol type) data instances are different views of the same label data.  If you want to read and write 2d/3d label images, you use the "labels" labelblk instance.  If you want to operate on a particular label, no matter where it sits in the entire data volume, you use the "bodies" labelvol instance.
 
