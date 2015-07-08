@@ -1,5 +1,7 @@
 # Overview
 
+*Status: In development, being tested at Janelia, and not ready for external use due to possible breaking changes.  In near future, the label data types (labelblk, labelvol, and currently non-working labelsz and labelsurf) will be combined into one "labels64" type for better performance in some operations.*
+
 DVID is a *distributed, versioned, image-oriented datastore* written to support 
 [Janelia Farm Research Center's](http://www.janelia.org) brain imaging, analysis and 
 visualization efforts.  
@@ -10,16 +12,15 @@ with related data like an image volume, labels, and skeletons.  The goal is to p
 with a github-like web client + server that can push/pull data to a collaborator's DVID server.
 
 Although DVID is easily extensible by adding custom *data types*, each of which fulfill a
-minimal interface (e.g., HTTP request handling), DVID's initial focus is on efficiently storing 
-and retrieving 3d grayscale and label data in a variety of ways:
+minimal interface (e.g., HTTP request handling), DVID's initial focus is on efficiently handling data essential for Janelia's connectomics research:
 
-* subvolumes
-* images in XY, XZ, YZ, and arbitrary orientation
-* multiscale 2d and 3d, similar to quadtrees and octrees
-* sparse volumes determined by a label
-* label maps that handle mapping of labels X -> Y
+* image and 64-bit label 3d volumes
+* 2d images in XY, XZ, YZ, and arbitrary orientation
+* multiscale 2d images in XY, XZ, and YZ, similar to quadtrees
+* low-latency sparse volumes corresponding to each unique label in a volume
 * label graphs
 * regions of interest represented via a coarse subdivision of space using block indices
+* 2d and 3d image and label data using Google BrainMaps API
 
 Each of the above is handled by built-in data types via a
 [Level 2 REST HTTP API](http://martinfowler.com/articles/richardsonMaturityModel.html)
