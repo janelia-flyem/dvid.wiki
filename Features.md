@@ -4,7 +4,7 @@ Planned and Existing Features for DVID:
 remote sites using an optional ROI as well as pulled. Each DVID server chooses how much of the data set is 
 held locally. 
 
-_Status: Repo push with optional data instance specification added in September 2014.  See [published one-column repo](http://emdata.janelia.org).  Pull ability to be added Q1 2015.  Improved testing and throughput as time permits._
+_Status: Repo push with optional data instance specification added in September 2014.  See [published one-column repo](http://emdata.janelia.org).  Production push/pull operations will be added once core data types (particularly 64-bit label handling) are stable._
 
 **Versioning**: Each version of a DVID repo corresponds to a node in a version DAG 
 (Directed Acyclic Graph). Versions are identified through a UUID that can be composed locally 
@@ -12,9 +12,7 @@ yet are unique globally.
 Versioning and distribution follow patterns similar to distributed version control systems like git and 
 mercurial. Provenance is kept in the DAG.
 
-_Status: Simple DAG and UUID support implemented.  "Sparse" Version compression was introduced in August 2014 and 
-is undergoing testing/refinement.  There are plans to implement slower but more git-like versioning support via
-content-addressable hashes when adding support for unordered key-value stores like Scality._
+_Status: Versioning is currently used for FlyEM production tasks.  Conflict-free merging (versions are disjoint at key-value pair level) has been implemented but not thoroughly tested as of July 2015._
 
 **Denormalized Views**: For any node in the version DAG, we can choose to create denormalized 
 views that accelerate particular access patterns. For example, multiscale2d (quadtree) data 
@@ -23,8 +21,8 @@ The extra denormalized data is kept in the datastore until a node is archived, w
 denormalized key­-value pairs associated with that version node. Views of the same data will be eventually 
 consistent.
 
-_Status: Multi-scale 2d images in XY, XZ, YZ, surface voxels and sparse volumes implemented. 
-Multi-scale 3d is planned with no set timeline.  Framework for syncing of denormalized views planned Q4 2014._
+_Status: Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
+Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization.  We will likely move to more sophisticated methods of syncing data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues)._
 
 **Flexible Data Types**: DVID provides a well­-defined interface to data type code that can be 
 easily added by users. A DVID server provides HTTP and RPC APIs, authentication, authorization, 
@@ -32,9 +30,8 @@ versioning, provenance, and storage engines. It delegates datatype­-specific co
 data type code. As long as a DVID type can return data for its implemented commands, we don’t care how 
 its implemented. 
 
-_Status: Variety of voxel types, multiscale2d, label map, label graph, key-value, and ROI implemented. FUSE 
-interface for key-value type working but not heavily used.  Authentication and authorization support planned 
-Q4 2014, likely using Google or other provider authentication + tokens similar to github API._
+_Status: Variety of voxel types, multiscale2d, labels, label graph, key-value, and ROI implemented. FUSE 
+interface for key-value type working but not heavily used.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/)._
 
 **Scalable Storage Engine**: Although DVID may support polyglot persistence
 (i.e., allow use of relational, graph, or NoSQL databases), we are initially focused on 
@@ -46,12 +43,14 @@ small, even after adding important cases like bulk loads or sequential key read/
 e.g., [Seagate's Kinetic Open Storage Platform](https://developers.seagate.com/display/KV/Kinetic+Open+Storage+Documentation+Wiki).
 As storage becomes more log structured, the key-value API becomes a more natural fit.
 
+In near future, DVID will likely move to support a combination of mutable and immutable stores.  Stay tuned.
+
 _Status: Currently built with [Basho-tuned leveldb](https://github.com/basho/leveldb) and
 other leveldb variants have been tested successfully in past:
 [Google's open source version](https://code.google.com/p/leveldb/) and
 [HyperLevelDB](https://github.com/rescrv/HyperLevelDB).  RocksDB and/or ForestDB support is planned. Added 
 [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
 [Bolt](https://github.com/boltdb/bolt), although neither have been tuned to work as well as
-the leveldb variants.  Google datastore support planned Q1 2015.  Clustered DB or object-value store support planned Q1-Q2 2015 (Scality and possibly FoundationDB drivers).
+the leveldb variants.  Google datastore support possible. 
 Direct support of Seagate Kinetic drives via their
-[protobuf protocol](https://github.com/Seagate/kinetic-protocol) is planned in 2015, depending on availability of drives and developer time._
+[protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability._
