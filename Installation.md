@@ -95,6 +95,8 @@ this had to be raised to several thousand even for 50 Gigavoxel repos on Mac.)
 
     % ulimit -n 65535
 
+You can also set max file open limits for a dvid-specific user [by editing appropriate sys files](http://tuxgen.blogspot.com/2014/01/centosrhel-ulimit-and-maximum-number-of.html).
+
 Second, disable access-time updates for the mount with your DVID data.  In Linux, you can
 add the *noatime* mounting option to /etc/fstab for the partition holding your data.
 The line for the mount holding your DVID data should like something like this:
@@ -104,4 +106,3 @@ The line for the mount holding your DVID data should like something like this:
 Then remount the disk:
 
     % mount /dvid/data -o remount
-
