@@ -8,6 +8,7 @@ Table of Contents
   * [Simple Example](Simple-Example)
   * [Production Startup](Production-Startup)
   * [Creating Labels](Creating-Label-Data)
+  * [Backup](Backup)
 * Developer's Guide
   * [Go Documentation](https://godoc.org/github.com/janelia-flyem/dvid)
   * [Reliability Notes](Fault-Tolerance-vs-Performance)
