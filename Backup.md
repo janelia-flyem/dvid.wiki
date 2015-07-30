@@ -1,4 +1,4 @@
-DVID has a bundled backup program: **dvid-backup**.  For the current embedded basho-tuned leveldb, there is no hot backup option.  So DVID must be halted very briefly (typically less than 10 seconds) while dvid-backup runs.
+DVID has a bundled backup program: **dvid-backup**.  For the current embedded basho-tuned leveldb, there is no hot backup option.  So _**DVID must be halted very briefly**_ (typically less than 10 seconds) while dvid-backup runs.
 
     % dvid-backup -delete  /path/to/my/db/dir  /path/to/backup/dir
 
