@@ -74,12 +74,13 @@ Tests are run with gocheck:
 
     % make test
 
-Specifying your choice of [web client](http://github.com/janelia-flyem/dvid-console) 
-using "-webclient":
+You can specify your choice of web client using the "-webclient" option.  We recommend cloning 
+[dvid-console](http://github.com/janelia-flyem/dvid-console) and specifying it during server startup:
 
-    % dvid -webclient=/path/to/dvid-webclient serve /path/to/datastore/dir
+    % dvid -webclient=/path/to/dvid-console serve /path/to/datastore/dir
     
-You can then modify the web client code and refresh the browser to see the changes.
+You can optionally modify the web client code in /path/to/dvid-console and refresh the browser 
+to see the changes.
 
 ### Server tuning for big data (optional but recommended)
 
