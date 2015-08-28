@@ -13,7 +13,7 @@ First, you need to create a JSON file that specify the resolution of tiles at ea
 
 Each pixel in a level 0 tile is 10 (nm) across and should match the resolution of the underlying grayscale volume.  Level 0 is the highest resolution view of the data.  At level 1, we downsample by 2 so each pixel is now 20 nm.  A single tile at this level would cover four tiles at level 0.  From level 1 to level 2 we downsample by 2 so each pixel is 40 nm and one tile at this scale would cover 16 tiles at level 0.
 
-You want to create a tile specification that makes sure at level 0 you have full resolution, so level 0 resolution should match the innate resolution of our ingested grayscale, and at the highest level we generate a tile that shows the entire breadth of our data.  With four levels of scaling (levels 0-3), a single level 3 tile (given downsampling by 2 at each increasing level) will show 64 full-resolution tiles underneath.  If each tile is 512x512, the field of view will be 8x512 or up to 4096 pixels in each dimension.
+You want to create a tile specification that makes sure at level 0 you have full resolution, so level 0 resolution should match the innate resolution of our ingested grayscale, and at the highest level we generate a tile that shows the entire breadth of our data.  With four levels of scaling (levels 0-3), a single level 3 tile (given downsampling by 2 at each increasing level) will show 64 full-resolution tiles underneath.  In the example specification above, each tile is 512x512 so the level 3 field of view will be 8x512 or up to 4096 pixels in each dimension.
 
 Note that each specified `Resolution` and `TileSize` has three components because we could tile in XY, XZ, and YZ.
 
