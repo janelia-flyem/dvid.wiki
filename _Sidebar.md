@@ -6,6 +6,7 @@ Table of Contents
 * [Installation](Installation)
 * User's Guide
   * [Simple Example](Simple-Example)
+  * [Tile Generation](Tile-Generation)
   * [Production Startup](Production-Startup)
   * [Creating Labels](Creating-Label-Data)
   * [Backup](Backup)
