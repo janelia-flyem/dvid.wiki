@@ -10,6 +10,8 @@ Several points can be made about the above server startup command:
 * The standard output and error for the serve command is appended to the log file that we also have in our config.toml (see below).  We do this so any stack dump or error is in somewhat the same order as our other time-stamped logging.
 * Note that we try to send logging data to a different drive system than the database itself (/data vs /data2, assuming these are mounted to different drive systems).  This will decrease contention on drives between logging and actual database requests.
 
+* The -http= option allows for binding to unique IP addresses. This is crucial for hosting on cloud services such as AWS.
+
 ### Configuration via TOML file
 
 DVID configuration is specified in a [TOML](https://github.com/toml-lang/toml) file.  It's an easily readable configuration format that maps unambiguously to a hash table.  There is an [example configuration file](https://github.com/janelia-flyem/dvid/blob/master/config.example.toml) that comes with DVID source code.
