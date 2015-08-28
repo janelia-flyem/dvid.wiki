@@ -1,4 +1,4 @@
-Once you have ingested a grayscale image volume (uint8blk type), you can create an instance of the imagetile type and generate multi-scale tiles.  We could call this quadtree generation but you can specify different resolutions at each scale so it may not be exactly a reduction by 2 along each dimension as you increase scale.
+Once you have ingested a `grayscale` image volume (uint8blk type), you can create an instance of the `imagetile` type and generate multi-scale tiles.  We could call this quadtree generation but you can specify different resolutions at each scale so it may not be exactly a reduction by 2 along each dimension as you increase scale.
 
 ### Specify the multi-scale resolutions
 
