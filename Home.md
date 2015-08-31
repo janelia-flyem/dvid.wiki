@@ -3,7 +3,7 @@
 *Status: In development, being tested at Janelia, and not ready for external use due to possible breaking changes.  In near future, the label data types (labelblk, labelvol, and currently non-working labelsz and labelsurf) will be combined into one "labels64" type for better performance in some operations.*
 
 DVID is a *distributed, versioned, image-oriented datastore* written to support 
-[Janelia Farm Research Center's](http://www.janelia.org) brain imaging, analysis and 
+[Janelia Research Campus's](http://www.janelia.org) brain imaging, analysis and 
 visualization efforts.  
 
 DVID aspires to be a "github for large image-oriented data" because each DVID
