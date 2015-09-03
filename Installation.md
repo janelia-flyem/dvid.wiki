@@ -6,7 +6,7 @@ required Go packages.
 
 Make sure you have the basic requirements:
 
-* C/C++ compiler
+* [Go compiler](http://golang.org).  We recommend Go 1.5.
 * [CMake](http://www.cmake.org/cmake/resources/software.html)
 * [git](http://git-scm.com/downloads), version >= 1.8 is recommended (git 1.7 is known to have issues fetching some buildem and Go packages).
 * [mercurial](http://mercurial.selenic.com/)
