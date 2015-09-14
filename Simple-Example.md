@@ -92,5 +92,6 @@ that 250 x 250 x 250 grayscale volume, enter the following:
 
     % dvid node c7 grayscale load 100,100,2600 "/path/to/sample/*.png"
 
-
-Remember that the DVID API documentation can be found (using a browser) at [IP address of DVID]:8888/api/help.
+### DVID API Documentation
+Remember that the DVID API documentation can be found (using a browser) at: 
+[IP address of DVID]:8888/api/help.
