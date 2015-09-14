@@ -94,4 +94,4 @@ that 250 x 250 x 250 grayscale volume, enter the following:
 
 ### DVID API Documentation
 Remember that the DVID API documentation can be found (using a browser) at: 
-[IP address of DVID]:8888/api/help.
+    % [IP address of DVID]:8888/api/help.
