@@ -4,6 +4,7 @@ Table of Contents
 * [Features](Features)
 * [Philosophy](Philosophy)
 * [Installation](Installation)
+* [Using Docker](Docker)
 * User's Guide
   * [Simple Example](Simple-Example)
   * [Tile Generation](Tile-Generation)
