@@ -14,7 +14,7 @@ Make sure you have the basic requirements:
 Before downloading DVID, setup the proper directory structure that adheres to 
 [Go standards](http://golang.org/doc/code.html) and clone the dvid repo:
 
-    # This is unnecessary if you already have are already using Go.
+    # This is unnecessary if you are already using Go.
     # Make sure GOROOT is unset since we are building Go from source.
     % mkdir $HOME/go
     % export GOPATH=$HOME/go
