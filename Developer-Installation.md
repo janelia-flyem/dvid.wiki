@@ -1,8 +1,10 @@
+For simple user installation, we suggest [using Docker](https://github.com/janelia-flyem/dvid/wiki/Docker).  The instructions below are for those who want to modify DVID code.
+
+### One-time Setup
+
 DVID uses the [buildem system](http://github.com/janelia-flyem/buildem#readme) to automatically 
 download and build the specified storage engine (e.g., leveldb), Go language support, and all 
 required Go packages.
-
-### One-time Setup
 
 Make sure you have the basic requirements:
 
