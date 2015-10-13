@@ -3,8 +3,8 @@ Table of Contents
 * [DVID Overview](Home)
 * [Features](Features)
 * [Philosophy](Philosophy)
-* [Installation](Installation)
-* [Using Docker](Docker)
+* [Installation via Docker](Docker)
+* [Developer Installation](Developer-Installation)
 * User's Guide
   * [Simple Example](Simple-Example)
   * [Tile Generation](Tile-Generation)
