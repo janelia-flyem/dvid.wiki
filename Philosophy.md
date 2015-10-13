@@ -1,4 +1,4 @@
-DVID (Distributed, Versioned, Image­-oriented Datastore) was designed as a datastore that can be 
+DVID (Distributed, Versioned, Image­-oriented Dataservice) was designed as a high-level data service that can be 
 easily installed and managed locally, yet still scale to the available storage system and number of 
 compute nodes. If data transmission or computer memory is an issue, it allows us to choose a local 
 first­ class datastore that will eventually (or continuously) be synced with remote datastores. By 
