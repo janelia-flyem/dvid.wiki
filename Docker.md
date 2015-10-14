@@ -1,12 +1,10 @@
-# Docker DVID and Example
-
 To enable deployment on the cluster and testing in a controlled setting, it is possible to launch DVID via a docker container.  Images of DVID can be retrieved from the organization _flyem_ on [Docker Hub](https://hub.docker.com).  There is also an example dataset that is wrapped into a docker volume.
 
 To view the dataset example, one can use the built-in DVID viewer provided by dvid-console (and packaged with the DVID docker container) or [NeuTu](https://github.com/janelia-flyem/NeuTu).
 
 Note: please follow the installation instruction for [docker](https://hub.docker.com/r/flyem).  If run on Mac or Windows, a virtual machine is needed.  This virtual machine should have enough disk space to accommodate the sample docker volumes.
 
-## Installing and Running DVID
+### Installing and Running DVID
 
 To retrieve the DVID image:
 
@@ -26,7 +24,7 @@ By default, running this container will create an empty DVID database. One can s
 
 On linux, DVID can be accessed at 127.0.0.1:< PORT >.  For Mac and Windows, DVID is available at the virtual machine address with the specified port.  For convenience, the [dvid-console](https://github.com/janelia-flyem/dvid-console) is installed with dvid.
 
-## Running DVID with a Large Dataset Example
+### Running DVID with a Large Dataset Example
 
 We created a docker volume for a part of the FIB-SEM medulla dataset.  This includes image segmentation (not completely edited) and grayscale data.  To retrieve the volume:
 
