@@ -13,6 +13,8 @@ Make sure you have the basic requirements:
 * [git](http://git-scm.com/downloads), version >= 1.8 is recommended (git 1.7 is known to have issues fetching some buildem and Go packages).
 * [mercurial](http://mercurial.selenic.com/)
 
+Both git and mercurial are used by the Go toolchain to download packages.
+
 Before downloading DVID, setup the proper directory structure that adheres to 
 [Go standards](http://golang.org/doc/code.html) and clone the dvid repo:
 
@@ -61,8 +63,11 @@ If you haven't built with that buildem directory before, do the additional steps
     % cmake -D BUILDEM_DIR=/path/to/buildem/dir ..
 
 You can specify a particular storage engine for DVID by adding a `-D DVID_BACKEND=...` option
-to the above cmake command.  It currently defaults to `basholeveldb` (the Basho-tuned leveldb)
-but could be run with the `lmdb` setting to install [Lightning MDB](http://symas.com/mdb/).
+to the above cmake command.  It currently defaults to `basholeveldb` (the Basho-tuned leveldb).
+Here's an example of configuring two storage backends for compilation, a basholeveldb "mutable" store and a
+Janelia-specific kvautobus "immutable" store:
+
+    % cmake -D DVID_BACKEND="basholeveldb;kvautobus" -D BUILDEM_DIR=$BUILDEM_DIR ..
 
 ### Making and testing DVID
 
@@ -72,17 +77,9 @@ Make dvid:
 
 This will install a DVID executable 'dvid' in the buildem bin directory.
 
-Tests are run with gocheck:
+Tests can be run by the following:
 
     % make test
-
-You can specify your choice of web client using the "-webclient" option.  We recommend cloning 
-[dvid-console](http://github.com/janelia-flyem/dvid-console) and specifying it during server startup:
-
-    % dvid -webclient=/path/to/dvid-console serve /path/to/datastore/dir
-    
-You can optionally modify the web client code in /path/to/dvid-console and refresh the browser 
-to see the changes.
 
 ### Server tuning for big data (optional but recommended)
 
