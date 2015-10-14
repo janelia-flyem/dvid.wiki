@@ -1,4 +1,4 @@
-For simple user installation, we suggest [using Docker](https://github.com/janelia-flyem/dvid/wiki/Docker).  The instructions below are for those who want to modify DVID code.
+For simple user installation, we suggest [using Docker](Installation-via-Docker).  The instructions below are for those who want to modify DVID code.
 
 ### One-time Setup
 
