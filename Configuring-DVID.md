@@ -4,6 +4,15 @@ DVID configuration is specified in a [TOML](https://github.com/toml-lang/toml) f
 
 A filled-in example might look like this:
 
+	[store]
+	    [store.mutable]
+	    engine = "basholeveldb"
+	    path = "/data/dbs/emdata1"
+
+	    [store.immutable]
+	    engine = "kvautobus"
+	    path = "http://tem-dvid.int.janelia.org:9000"
+
 	[server]
 	httpAddress = ":6000"
 	rpcAddress = ":6001"
@@ -22,14 +31,13 @@ A filled-in example might look like this:
 	max_log_size = 500 # MB
 	max_log_age = 360  # days
 
-	[store]
-	    [store.mutable]
-	    engine = "basholeveldb"
-	    path = "/data/dbs/emdata1"
+The only required configuration is the evolving `[store]` section.  In particular, you must specify a *mutable* store via the `[store.mutable]` setting and can optionally specify *immutable* and *metadata* stores.
 
-	    [store.immutable]
-	    engine = "kvautobus"
-	    path = "http://tem-dvid.int.janelia.org:9000"
+Immutable stores are for write-once data and can achieve higher performance for less money because the store doesn't have to worry about mutating data.  For example, caching becomes easier and the store doesn't have to worry about distributed transactions.  There is a natural match between mutable and immutable datastores and how DVID thinks of versioned data as a directed acyclic graph (DAG):
+
+![Versioning using DAG fits mutable/immutable stores](https://raw.github.com/janelia-flyem/janelia-flyem.github.com/master/images/dag-immutable.png)
+
+For connectomics research at Janelia (and the [FlyEM research group](https://www.janelia.org/project-team/fly-em) in particular), the majority of data exists near the top of the DAG since most of our workflows involve ingesting very large image volumes and pre-generating segmentation for every voxel.  So the bulk of our data can persist in immutable stores, allowing us to use smaller, faster storage solutions for the mutable portion of the DAG, namely the leaf nodes where manual editing tends to dominate.
 
 The `[server]` section allows you to set the RPC and HTTP ports as well as the path to a web app that comes up when you point a web browser to the root HTTP address.  The `httpAddress` option allows for binding to unique IP addresses. This is crucial for hosting on cloud services such as AWS.
 
@@ -54,11 +62,3 @@ If you've configured the `[email]` section and there is a catchable panic, the D
     
     Sincerely,
     DVID at c06u27.int.janelia.org
-
-The `[store]` section is evolving.  Currently, you must specify a *mutable* store (required by DVID's metadata) and can optionally specify *immutable* and *metadata* stores.  If neither immutable or metadata stores are specified, the mutable store is used for both.  
-
-Immutable stores are for write-once data and can achieve higher performance for less money because the store doesn't have to worry about mutating data.  For example, caching becomes easier and the store doesn't have to worry about distributed transactions.  There is a natural match between mutable and immutable datastores and how DVID thinks of versioned data as a directed acyclic graph (DAG):
-
-![Versioning using DAG fits mutable/immutable stores](https://raw.github.com/janelia-flyem/janelia-flyem.github.com/master/images/dag-immutable.png)
-
-For connectomics research at Janelia (and the [FlyEM research group](https://www.janelia.org/project-team/fly-em) in particular), the majority of data exists near the top of the DAG since most of our workflows involve ingesting very large image volumes and pre-generating segmentation for every voxel.  So the bulk of our data can persist in immutable stores, allowing us to use smaller, faster storage solutions for the mutable portion of the DAG, namely the leaf nodes where manual editing tends to dominate.
