@@ -1,4 +1,4 @@
-Before running DVID, you have to specify the various ports, storage backends, email notification address and mail server in case of crashes, and other run-time options.
+Before running DVID, you can specify the various ports, storage backends, email notification address and mail server in case of crashes, and other run-time options.
 
 DVID configuration is specified in a [TOML](https://github.com/toml-lang/toml) file.  It's an easily readable configuration format that maps unambiguously to a hash table.  There is an [example configuration file](https://github.com/janelia-flyem/dvid/blob/master/config.example.toml) that comes with DVID source code.
 
