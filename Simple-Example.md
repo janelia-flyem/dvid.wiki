@@ -1,9 +1,7 @@
-(Updated for refactor branch, soon to be merged into master...)
-
 In this example, we'll initialize a new datastore, create grayscale data,
 load some images, and then use a web browser to see the results.  Although this demo
 uses the command line, in the near future we'll likely deprecate all command line
-interaction (save *create*, *repair*, and *serve* commands) and force interaction
+interaction (except *serve* and *repair* commands) and force interaction
 through HTTP requests.
 
 ### Getting help
@@ -12,28 +10,37 @@ If DVID was installed correctly, you should be able to ask dvid for help:
 
     % dvid help
 
-### Create the datastore
+### Configure DVID
 
-Depending on the storage engine, DVID will store data into a directory.  We must initialize
-the datastore by specifying a datastore directory.
+[Read the Configuration](Configuring DVID) wiki page and make sure you have a valid configuration TOML file, say at `/path/to/config.toml`.  For this simple example, you can skip specifying any `[logging]` options so DVID will log directly to standard output.
 
-    % dvid create /path/to/datastore/dir
+In earlier versions of DVID, creation of a DVID datastore was an explicit `create` command.  However the current version of DVID will auto-create any local database if a database does not exist at the local database path in the configuration TOML.  Obviously, data service backends (e.g., Janelia KVAutobus service or Google data services) are permanent and do not require creation.
 
 ### Start the DVID server
 
-The "-verbose" option lets you see how DVID is processing requests.
+The "-verbose" option makes DVID quite chatty, logging almost all of its requests and timing information.
 
     % dvid -verbose serve /path/to/datastore/dir
 
-If dvid wasn't compiled with a built-in web client, you'll see some complaints and ways you can 
-specify a web client.  For our purposes, though, we don't need the web console for this simple
-example.  We will be accessing the standard HTTP API directly through a web browser.
-
-Open another terminal and run "dvid help" again.  You'll see more information because dvid can
+Open another terminal and run "dvid help" again.  You'll see more information because DVID can
 detect a running server and describe the data types available.  You can also ask for just the
 data types supported by this DVID server:
 
     % dvid types
+
+Note that there is one DVID process handling requests on the RPC and HTTP ports either configured in the TOML file or 8000 (HTTP) and 8001 (RPC) by default.  When you run a second `dvid` command, that command-line process sets up a RPC connection to the DVID server process.  If you've configured a non-default RPC or HTTP port, you must specify this port:
+
+    % dvid -rpc=:6001 types
+
+The above DVID command contacts the server listening at RPC port 6001 and asks for its types.  The commands below must include the `rpc` option if you are connecting to a DVID server with a non-default RPC port.
+
+### DVID API Documentation
+
+Remember that the DVID API documentation can be found (using a browser) at: 
+
+     [HTTP address of DVID]/api/help.
+
+The help pages are embedded in every DVID server and should be the most current documentation for the command-line and HTTP API associated with each data type.
 
 ### Create a new repository (repo)
 
@@ -92,7 +99,3 @@ that 250 x 250 x 250 grayscale volume, enter the following:
 
     % dvid node c7 grayscale load 100,100,2600 "/path/to/sample/*.png"
 
-### DVID API Documentation
-Remember that the DVID API documentation can be found (using a browser) at: 
-
-     [IP address of DVID]:8888/api/help.
