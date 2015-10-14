@@ -5,10 +5,10 @@ Table of Contents
 * [Philosophy](Philosophy)
 * [Installation via Docker](Docker)
 * [Developer Installation](Developer-Installation)
+* [Configuring and Running DVID](Configuring-and-Running-DVID)
 * User's Guide
   * [Simple Example](Simple-Example)
   * [Tile Generation](Tile-Generation)
-  * [Production Startup](Production-Startup)
   * [Creating Labels](Creating-Label-Data)
   * [Backup](Backup)
 * Developer's Guide
