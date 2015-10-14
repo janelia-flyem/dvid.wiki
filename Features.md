@@ -15,7 +15,7 @@ mercurial. Provenance is kept in the DAG.
 _Status: Versioning is currently used for FlyEM production tasks.  Conflict-free merging (versions are disjoint at key-value pair level) has been implemented but not thoroughly tested as of July 2015._
 
 **Denormalized Views**: For any node in the version DAG, we can choose to create denormalized 
-views that accelerate particular access patterns. For example, multiscale2d (quadtree) data 
+views that accelerate particular access patterns. For example, imagetile (quadtree) data 
 can be created for XY, XZ, and YZ orthogonal views or sparse volumes can compactly describe a neuron. 
 The extra denormalized data is kept in the datastore until a node is archived, which removes all 
 denormalized key­-value pairs associated with that version node. Views of the same data will be eventually 
@@ -30,7 +30,7 @@ versioning, provenance, and storage engines. It delegates datatype­-specific co
 data type code. As long as a DVID type can return data for its implemented commands, we don’t care how 
 its implemented. 
 
-_Status: Variety of voxel types, multiscale2d, labels, label graph, key-value, and ROI implemented. FUSE 
+_Status: Variety of voxel types, tiles, labels, label graph, key-value, and ROI implemented. Simple datatype ("googlevoxels") that proxies between DVID and non-public Google BrainMaps API has been implemented but needs to be kept in sync with changing authentication with Google.  FUSE 
 interface for key-value type working but not heavily used.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/)._
 
 **Scalable Storage Engine**: Although DVID may support polyglot persistence
@@ -43,7 +43,7 @@ small, even after adding important cases like bulk loads or sequential key read/
 e.g., [Seagate's Kinetic Open Storage Platform](https://developers.seagate.com/display/KV/Kinetic+Open+Storage+Documentation+Wiki).
 As storage becomes more log structured, the key-value API becomes a more natural fit.
 
-In near future, DVID will likely move to support a combination of mutable and immutable stores.  Stay tuned.
+Auto-migration of newly committed data from mutable to immutable store and concurrent reads of mutable/immutable data is on roadmap.
 
 _Status: Currently built with [Basho-tuned leveldb](https://github.com/basho/leveldb) and
 other leveldb variants have been tested successfully in past:
@@ -51,6 +51,5 @@ other leveldb variants have been tested successfully in past:
 [HyperLevelDB](https://github.com/rescrv/HyperLevelDB).  RocksDB and/or ForestDB support is planned. Added 
 [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
 [Bolt](https://github.com/boltdb/bolt), although neither have been tuned to work as well as
-the leveldb variants.  Google datastore support possible. 
-Direct support of Seagate Kinetic drives via their
-[protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability._
+the leveldb variants.  Google datastore support possible.   As of Oct 2015, DVID allows specification of different mutable, immutable, and metadata storage engines.  
+Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability._
