@@ -3,7 +3,7 @@ Table of Contents
 * [DVID Overview](Home)
 * [Features](Features)
 * [Philosophy](Philosophy)
-* [Installation via Docker](Docker)
+* [Installation via Docker](Installation-via-Docker)
 * [Developer Installation](Developer-Installation)
 * [Configuring DVID](Configuring-DVID)
 * [Running DVID](Running-DVID)
