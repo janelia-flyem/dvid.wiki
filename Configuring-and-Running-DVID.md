@@ -29,9 +29,9 @@ A filled-in example might look like this:
 	    engine = "basholeveldb"
 	    path = "/data/dbs/emdata1"
 
-	    #[store.immutable]
-	    #engine = "kvautobus"
-	    #path = "http://tem-dvid.int.janelia.org:9000"
+	    [store.immutable]
+	    engine = "kvautobus"
+	    path = "http://tem-dvid.int.janelia.org:9000"
 
 The `[server]` section allows you to set the RPC and HTTP ports as well as the path to a web app that comes up when you point a web browser to the root HTTP address.  The `httpAddress` option allows for binding to unique IP addresses. This is crucial for hosting on cloud services such as AWS.
 
