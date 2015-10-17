@@ -60,7 +60,7 @@ that ignores all "build" and "build-*" files/directories.
 If you haven't built with that buildem directory before, do the additional steps:
 
     % make
-    % cmake -D BUILDEM_DIR=/path/to/buildem/dir ..
+    % cmake -D BUILDEM_DIR=$BUILDEM_DIR ..
 
 You can specify a particular storage engine for DVID by adding a `-D DVID_BACKEND=...` option
 to the above cmake command.  It currently defaults to `basholeveldb` (the Basho-tuned leveldb).
