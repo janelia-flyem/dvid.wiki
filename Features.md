@@ -52,8 +52,7 @@ A key part of the DVID vision is the flexibility to choose storage engines and t
 _Status: Currently built with [Basho-tuned leveldb](https://github.com/basho/leveldb) and
 other leveldb variants have been tested successfully in past:
 [Google's open source version](https://code.google.com/p/leveldb/) and
-[HyperLevelDB](https://github.com/rescrv/HyperLevelDB).  RocksDB and/or ForestDB support is planned. Added 
-[Lightning MDB](http://symas.com/mdb/) and also experimental use of 
-[Bolt](https://github.com/boltdb/bolt), although neither have been tuned to work as well as
-the leveldb variants.  Google datastore support possible.   As of Oct 2015, DVID allows specification of different mutable, immutable, and metadata storage engines.  
+[HyperLevelDB](https://github.com/rescrv/HyperLevelDB).  Google Cloud BigTable support is being added by contributor (Q4 2015). Experimental use of immutable store (MongoDB for ordered indexing + Scality for object store) is being tested Q4 2015.  RocksDB and/or ForestDB support is planned. In the past, [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
+[Bolt](https://github.com/boltdb/bolt) were tested, although neither were tuned to work as well as
+the leveldb variants.  As of Oct 2015, DVID allows specification of different mutable, immutable, and metadata storage engines.  
 Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability._
