@@ -99,3 +99,13 @@ that 250 x 250 x 250 grayscale volume, enter the following:
 
     % dvid node c7 grayscale load 100,100,2600 "/path/to/sample/*.png"
 
+### Viewing data using a browser
+
+Once some images are loaded, you can view them using a web browser or specialized clients for DVID.  For this simple example, open a browser and enter the following URL to retrieve a 300x300 pixel image at offset (75,75,2610):
+
+    [HTTP address of DVID]/api/node/c7/grayscale/raw/xy/300_300/75_75_2610
+
+You should see an image displayed in your browser with some black area surrounding it.  The full REST API can be viewed by visiting the built-in help pages from your browser:
+
+    [HTTP address of DVID]/api/help/uint8blk
+    [HTTP address of DVID]/api/help
