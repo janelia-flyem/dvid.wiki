@@ -2,7 +2,7 @@ Once you have ingested a `grayscale` image volume (uint8blk type), you can creat
 
 ### Specify the multi-scale resolutions
 
-First, you need to create a JSON file that specify the resolution of tiles at each scale level.  Here's an example for tiling a grayscale volume:
+First, you need to create a JSON file that specifies the resolution of tiles at each scale level.  Here's an example for tiling a grayscale volume:
 
     {
         "0": {  "Resolution": [10.0, 10.0, 10.0], "TileSize": [512, 512, 512] },
