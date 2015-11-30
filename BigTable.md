@@ -16,7 +16,7 @@ Record the cluster name, the project the cluster is under, and the zone.
 
 ## Configure DVID
 
-Point to the BigTable cluster by modifying the DVID toml configuration file.  Here is a sample toml that will cause DVID to run on port 80 and will point to a BigTable cluster called "nameofcluster" in a project "nameofproject" that is running in zone "us-central1-c".
+Point to the BigTable cluster by modifying the DVID toml configuration file.  Here is a sample toml that will cause DVID to run on port 8000 and will point to a BigTable cluster called "nameofcluster" in a project "nameofproject" that is running in zone "us-central1-c".
 
     [server]
     httpAddress = "0.0.0.0:8000"
