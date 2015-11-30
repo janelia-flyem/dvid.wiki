@@ -39,7 +39,7 @@ Point to the BigTable cluster by modifying the DVID toml configuration file.  He
         table = "mutable"
         zone = "us-central1-c" 
 
-## Permissions
+## Launching the DVID Service
 
 ### Running DVID on Google VM
 
