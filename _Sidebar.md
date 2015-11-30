@@ -5,6 +5,7 @@ Table of Contents
 * [Philosophy](Philosophy)
 * [Installation via Docker](Installation-via-Docker)
 * [Developer Installation](Developer-Installation)
+* [Using Google BigTable Backend](BigTable)
 * [Configuring DVID](Configuring-DVID)
 * [Running DVID](Running-DVID)
 * User's Guide
