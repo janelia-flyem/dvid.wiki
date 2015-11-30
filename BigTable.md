@@ -10,13 +10,13 @@ To enable BigTable support when building DVID, include 'bigtable' in the DVID_BA
 ## Start BigTable Cluster
 (requires a google account and a billable project)
 
-Start a BigTable cluster on google: [directions](https://cloud.google.com/bigtable/docs/creating-cluster)
+Start a BigTable cluster on google: [directions](https://cloud.google.com/bigtable/docs/creating-cluster).
 
 Record the cluster name, the project the cluster is under, and the zone.
 
 ## Configure DVID
 
-Point to the BigTable cluster by modifying the DVID toml configuration file.  Here is a sample TOML that will cause DVID to run on port 80 and will point to a BigTable cluster called "nameofcluster" in a project "nameofproject" that is running in zone "us-central1-c".
+Point to the BigTable cluster by modifying the DVID toml configuration file.  Here is a sample toml that will cause DVID to run on port 80 and will point to a BigTable cluster called "nameofcluster" in a project "nameofproject" that is running in zone "us-central1-c".
 
     [server]
     httpAddress = "0.0.0.0:8000"
@@ -39,6 +39,17 @@ Point to the BigTable cluster by modifying the DVID toml configuration file.  He
         table = "mutable"
         zone = "us-central1-c" 
 
-
 ## Permissions
 
+### Running DVID on Google VM
+
+Create a VM instance using the desired hardware configuration:
+
+1. The zones should match between BigTable and the VM instance.
+2. Check 'Allow http traffic'
+3. Check 'Allow API access to all Google Cloud services in the same project.' so that BigTable can be accessed from the VM.  This assumes that the BigTable cluster is running on the same account as the VM.
+
+### Running a local DVID
+
+To access BigTable, the machine / environment running DVID should have access to google services.  One should just use application default credentials so that DVID is given access to everything.  (Access to particular resources in BigTable should be managed by DVID.)  There are instructions here: [https://developers.google.com/identity/protocols/application-default-credentials](https://developers.google.com/identity/protocols/application-default-credentials).  The easiest solution is to set the GOOGLE_APPLICATION_CREDENTIALS environment to point to a JSON that can be downloaded from the developers console.
+ 
