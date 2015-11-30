@@ -39,7 +39,7 @@ Point to the BigTable cluster by modifying the DVID toml configuration file.  He
         table = "mutable"
         zone = "us-central1-c" 
 
-## Launching the DVID Service
+## Launching DVID
 
 ### Running DVID on Google VM
 
@@ -49,7 +49,7 @@ Create a VM instance using the desired hardware configuration:
 2. Check 'Allow http traffic'
 3. Check 'Allow API access to all Google Cloud services in the same project.' so that BigTable can be accessed from the VM.  This assumes that the BigTable cluster is running on the same account as the VM.
 
-### Running a local DVID
+### Running DVID outside of Google
 
 To access BigTable, the machine / environment running DVID should have access to google services.  One should just use application default credentials so that DVID is given access to everything.  (Access to particular resources in BigTable should be managed by DVID.)  There are instructions here: [https://developers.google.com/identity/protocols/application-default-credentials](https://developers.google.com/identity/protocols/application-default-credentials).  The easiest solution is to set the GOOGLE_APPLICATION_CREDENTIALS environment to point to a JSON that can be downloaded from the developers console.
  
