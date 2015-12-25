@@ -7,6 +7,7 @@ Table of Contents
 * [Developer Installation](Developer-Installation)
 * [Configuring DVID](Configuring-DVID)
 * [Using Google BigTable Backend](BigTable)
+* [Using Google Storage Bucket Backend](Google Storage)
 * [Running DVID](Running-DVID)
 * User's Guide
   * [Simple Example](Simple-Example)
