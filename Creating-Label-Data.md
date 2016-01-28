@@ -6,15 +6,26 @@ But before we load the images, we need to create the data instances that will ho
 
 To create a data instance to hold a volume of data where each voxel could be a different label, use the *labelblk* data type.  You can do it like this:
 
-    % dvid repo c7 new labelblk labels sync=bodies
+    % dvid repo c7 new labelblk labels
 
-The command above creates a new labelblk instance named "labels" at UUID c7.  The API/commands for a *labelblk* type is similar to uint8blk since they both operate on 2d and 3d images.  In the case of labelblk, though, each voxel has a 64-bit label instead of the 8-bit intensity in uint8blk types.  The "sync=bodies" portion tells DVID that these labels will need to be synced with a future data instance named "bodies".  Let's make that data instance now:
+The command above creates a new labelblk instance named "labels" at UUID c7.  The API/commands for a *labelblk* type is similar to uint8blk since they both operate on 2d and 3d images.  In the case of labelblk, though, each voxel has a 64-bit label instead of the 8-bit intensity in uint8blk types.  
 
-    % dvid repo c7 new labelvol bodies sync=labels
+Sparse volumes are an alternative representation of labelblk that accelerate operations on particular labels.  For example, you can quickly merge two labels or split some set of voxels off into another label.  Let's make an instance of *labelvol*, the sparse volume data type:
 
-The command above creates a new labelvol instance named "bodies" at UUID c7 and it is synced with the "labels" instance we previously made.  The *labelvol* type allows us to get all voxels associated with particular labels as well as do merge and split operations on chosen labels.  
+    % dvid repo c7 new labelvol bodies
 
-Note that our "labels" and "bodies" instances have reciprocal syncs so that changes in "labels" cause changes in "bodies" and vice versa.  Basically, the labels (labelblk type) and bodies (labelvol type) data instances are different views of the same label data.  If you want to read and write 2d/3d label images, you use the "labels" labelblk instance.  If you want to operate on a particular label, no matter where it sits in the entire data volume, you use the "bodies" labelvol instance.
+The command above creates a new labelvol instance named "bodies" at UUID c7. 
+
+Basically, the labels (labelblk type) and bodies (labelvol type) data instances are different views of the same label data.  If you want to read and write 2d/3d label images, you use the "labels" labelblk instance.  If you want to operate on a particular label, no matter where it sits in the entire data volume, you use the "bodies" labelvol instance.
+
+We also want the two data instances to sync with each other so that changes in one will be reflected in the other.  For that, we have to tell DVID to sync via a "sync" HTTP request.  This can be easily done using the [httpie command](https://github.com/jkbrzt/httpie) (or *curl*, not shown):
+
+    % echo "{\"sync\": \"bodies\"}" | http http://path-to-dvid/api/node/c7/labels/sync
+    % echo "{\"sync\": \"labels\"}" | http http://path-to-dvid/api/node/c7/bodies/sync
+
+We POST a JSON message to the *labels* sync endpoint telling that data instance to sync with the *bodies* instance.  We also POST a JSON message to the *bodies* sync endpoint telling that data instance to sync with the *labels* instance, thereby establishing reciprocal syncs.  In each case the JSON takes the form:
+
+    {"sync": "some-instance,another-instance,last-instance"}
 
 ## Loading Label Data
 
