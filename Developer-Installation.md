@@ -106,3 +106,8 @@ The line for the mount holding your DVID data should like something like this:
 Then remount the disk:
 
     % mount /dvid/data -o remount
+
+
+### Memory profiling
+
+DVID uses [an integrated memory profiling system](https://github.com/wblakecaldwell/profiler/tree/d0f7b0590a127b0c7ef1abf7c089ef2fa74b47cd).  To start memory profiling, visit `http://path-to-dvid-server/profiler/start`.  You can then visit `http://path-to-dvid-server/profiler/info.html` to view the real-time graph of memory usage.  Stop profiling by visiting `http://path-to-dvid-server/profiler/stop`.
