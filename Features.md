@@ -4,7 +4,7 @@ Planned and Existing Features for DVID:
 remote sites using an optional ROI as well as pulled. Each DVID server chooses how much of the data set is 
 held locally. 
 
-_Status: Repo push with optional data instance specification added in September 2014.  See [published one-column repo](http://emdata.janelia.org).  Production push/pull operations will be added once core data types (particularly 64-bit label handling) are stable._
+_Status:_ Repo push with optional data instance specification added in September 2014.  See [published one-column repo](http://emdata.janelia.org).  Production push/pull operations will be added once core data types (particularly 64-bit label handling) are stable.  Simple data push from one DVID server to another will be added March 2016.
 
 **Versioning**: Each version of a DVID repo corresponds to a node in a version DAG 
 (Directed Acyclic Graph). Versions are identified through a UUID that can be composed locally 
@@ -12,7 +12,7 @@ yet are unique globally.
 Versioning and distribution follow patterns similar to distributed version control systems like git and 
 mercurial. Provenance is kept in the DAG.
 
-_Status: Versioning is currently used for FlyEM production tasks.  Conflict-free merging (versions are disjoint at key-value pair level) has been implemented but not thoroughly tested as of July 2015._
+_Status:_ Versioning is currently used for FlyEM production tasks.  Conflict-free merging (versions are disjoint at key-value pair level) has been implemented but not thoroughly tested as of July 2015.
 
 **Denormalized Views**: For any node in the version DAG, we can choose to create denormalized 
 views that accelerate particular access patterns. For example, imagetile (quadtree) data 
@@ -21,8 +21,8 @@ The extra denormalized data is kept in the datastore until a node is archived, w
 denormalized key­-value pairs associated with that version node. Views of the same data will be eventually 
 consistent.
 
-_Status: Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
-Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization.  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues)._
+_Status:_ Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
+Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization.  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
 
 **Flexible Data Types**: DVID provides a well­-defined interface to data type code that can be 
 easily added by users. A DVID server provides HTTP and RPC APIs, authentication, authorization, 
@@ -30,8 +30,8 @@ versioning, provenance, and storage engines. It delegates datatype­-specific co
 data type code. As long as a DVID type can return data for its implemented commands, we don’t care how 
 its implemented. 
 
-_Status: Variety of voxel types, tiles, labels, label graph, label-aware annotations, key-value, and ROI have been implemented. As an example of a simple proxy datatype, googlevoxels proxies requests between DVID and the Google BrainMaps API, taking care of OAuth2 authentication within the datatype implementation.  A FUSE 
-interface for key-value type working but not heavily used.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/)._
+_Status:_ Variety of voxel types, tiles, labels, label graph, label-aware annotations, key-value, and ROI have been implemented. As an example of a simple proxy datatype, googlevoxels proxies requests between DVID and the Google BrainMaps API, taking care of OAuth2 authentication within the datatype implementation.  A key-value type that uses [IPFS](http://ipfs.io/) is planned so distributed DVIDs could share data although at a higher latency due to peer-to-peer and lookup costs.  A FUSE 
+interface for key-value type working but not heavily used.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/).
 
 **Scalable Storage Engine**: Although DVID may support polyglot persistence
 (i.e., allow use of relational, graph, or NoSQL databases), we are initially focused on 
@@ -49,10 +49,10 @@ A key part of the DVID vision is the flexibility to choose storage engines and t
 
 ![Spectrum of key-value stores](https://github.com/janelia-flyem/janelia-flyem.github.com/blob/master/images/kv-store-chart.png)
 
-_Status: Currently built with [Basho-tuned leveldb](https://github.com/basho/leveldb) and
+_Status:_ Currently built with [Basho-tuned leveldb](https://github.com/basho/leveldb) and
 other leveldb variants have been tested successfully in past:
 [Google's open source version](https://code.google.com/p/leveldb/) and
-[HyperLevelDB](https://github.com/rescrv/HyperLevelDB).  
+[HyperLevelDB](https://github.com/rescrv/HyperLevelDB).
 
 [Google Cloud BigTable support was added by Ignacio Tartavull](https://github.com/janelia-flyem/dvid/pull/115) but not throughly tested. [Google Cloud Storage (similar to Amazon S3) backend was added by Steve Plaza](https://github.com/janelia-flyem/dvid/pull/121) and is currently used for [DVID Spark Services](https://github.com/janelia-flyem/DVIDSparkServices).  Use of a petabyte-capable immutable store (MongoDB for ordered indexing + Scality for object store) is being tested at Janelia.  
 
@@ -61,4 +61,4 @@ RocksDB and/or ForestDB support is planned. In the past, [Lightning MDB](http://
 the leveldb variants.  
 
 As of Oct 2015, DVID allows specification of different mutable, immutable, and metadata storage engines with datatype authors able to tap into each.
-Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability._
+Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability.
