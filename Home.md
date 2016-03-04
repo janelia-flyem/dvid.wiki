@@ -10,6 +10,7 @@ visualization efforts.   It's goal is to provide:
 * The ability to use a variety of storage systems by either creating a data type for that system or using a storage engine, currently limited to ordered key/value databases.
 * A framework for thinking of distribution and versioning of data similar to distributed version 
 control systems like [git](http://git-scm.com).
+* A stable science-driven API that can be implemented either by native DVID data types and storage engines or by proxying to other connectomics services like Google BrainMaps or OpenConnectome.
 
 ![High-level architecture of DVID](https://raw.github.com/janelia-flyem/janelia-flyem.github.com/master/images/dvid-highlevel.png)
 
@@ -40,7 +41,8 @@ GET, POST, and DELETE operations, we create a custom data type package with a sp
 DVID is primarily written in Go and supports different storage backends, a REST HTTP API,
 and command-line access (likely minimized in near future).  Some components are written in 
 C, e.g., storage engines like Leveldb and fast codecs like lz4.  DVID has been tested on 
-both MacOS X and Linux (Fedora 16, CentOS 6, Ubuntu) but not on Windows.
+both MacOS X and Linux (Fedora 16, CentOS 6, Ubuntu) but not on Windows.  It comes out-of-the-box
+with an embedded leveldb for storage although you can configure other storage backends.
 
 Command-line and HTTP API documentation can be 
 found in [help constants within packages](https://github.com/janelia-flyem/dvid/blob/master/datatype/labelvol/labelvol.go#L34) or by visiting the **/api/help**
