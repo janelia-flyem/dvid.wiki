@@ -12,7 +12,7 @@ yet are unique globally.
 Versioning and distribution follow patterns similar to distributed version control systems like git and 
 mercurial. Provenance is kept in the DAG.
 
-_Status:_ Versioning is currently used for FlyEM production tasks.  Conflict-free merging (versions are disjoint at key-value pair level) has been implemented but not thoroughly tested as of July 2015.
+_Status:_ Versioning is currently used for FlyEM production tasks.  Conflict-free merging (versions are disjoint at key-value pair level) has been implemented but not thoroughly tested or even used as part of the Janelia production workflow.  There is some question whether sophisticated merging tools should be an intrinsic part of DVID or an external client of DVID that can read data from nodes and generate merged data into a child node.
 
 **Denormalized Views**: For any node in the version DAG, we can choose to create denormalized 
 views that accelerate particular access patterns. For example, imagetile (quadtree) data 
