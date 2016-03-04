@@ -22,7 +22,7 @@ denormalized key­-value pairs associated with that version node. Views of the s
 consistent.
 
 _Status: Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
-Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization.  We will likely move to more sophisticated methods of syncing data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues)._
+Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization.  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues)._
 
 **Flexible Data Types**: DVID provides a well­-defined interface to data type code that can be 
 easily added by users. A DVID server provides HTTP and RPC APIs, authentication, authorization, 
@@ -30,7 +30,7 @@ versioning, provenance, and storage engines. It delegates datatype­-specific co
 data type code. As long as a DVID type can return data for its implemented commands, we don’t care how 
 its implemented. 
 
-_Status: Variety of voxel types, tiles, labels, label graph, key-value, and ROI implemented. Simple datatype ("googlevoxels") that proxies between DVID and non-public Google BrainMaps API has been implemented but needs to be kept in sync with changing authentication with Google.  FUSE 
+_Status: Variety of voxel types, tiles, labels, label graph, label-aware annotations, key-value, and ROI have been implemented. As an example of a simple proxy datatype, googlevoxels proxies requests between DVID and the Google BrainMaps API, taking care of OAuth2 authentication within the datatype implementation.  A FUSE 
 interface for key-value type working but not heavily used.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/)._
 
 **Scalable Storage Engine**: Although DVID may support polyglot persistence
@@ -52,7 +52,7 @@ A key part of the DVID vision is the flexibility to choose storage engines and t
 _Status: Currently built with [Basho-tuned leveldb](https://github.com/basho/leveldb) and
 other leveldb variants have been tested successfully in past:
 [Google's open source version](https://code.google.com/p/leveldb/) and
-[HyperLevelDB](https://github.com/rescrv/HyperLevelDB).  Google Cloud BigTable support is being added by contributor (Q4 2015). Experimental use of immutable store (MongoDB for ordered indexing + Scality for object store) is being tested Q4 2015.  RocksDB and/or ForestDB support is planned. In the past, [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
+[HyperLevelDB](https://github.com/rescrv/HyperLevelDB).  [Google Cloud BigTable support was added by Ignacio Tartavull](https://github.com/janelia-flyem/dvid/pull/115) but not throughly tested. Use of a petabyte-capable immutable store (MongoDB for ordered indexing + Scality for object store) is being tested at Janelia.  RocksDB and/or ForestDB support is planned. In the past, [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
 [Bolt](https://github.com/boltdb/bolt) were tested, although neither were tuned to work as well as
-the leveldb variants.  As of Oct 2015, DVID allows specification of different mutable, immutable, and metadata storage engines.  
+the leveldb variants.  As of Oct 2015, DVID allows specification of different mutable, immutable, and metadata storage engines with datatype authors able to tap into each.
 Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability._
