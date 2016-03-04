@@ -22,7 +22,7 @@ denormalized key­-value pairs associated with that version node. Views of the s
 consistent.
 
 _Status:_ Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
-Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization.  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
+Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization as well as label-aware annotations.  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
 
 **Flexible Data Types**: DVID provides a well­-defined interface to data type code that can be 
 easily added by users. A DVID server provides HTTP and RPC APIs, authentication, authorization, 
