@@ -1,4 +1,3 @@
-# Using BigTable as Backend
 _(in development)_
 
 ## Installation
