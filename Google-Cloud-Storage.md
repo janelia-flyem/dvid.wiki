@@ -1,4 +1,3 @@
-# Using Google Storage as Backend
 _(in development)_
 
 Google storage provides an unordered key/value object store.  This plugins supports all DVID datatypes but the latency is likely inadequate for some interactive use cases.  Because google storage is relatively cheap, the recommended use case is batch access of large data.  It is possible to do parallel volume fetches with multiple DVID services accessing the same google bucket. 
