@@ -12,7 +12,7 @@ Table of Contents
     * [RocksDB](RocksDB)
     * [Google Cloud Storage](Google-Cloud-Storage)
     * [Google BigTable](Google-BigTable)
-    * [MongoDB + Scality](KVAutobus)
+    * [MongoDB + Scality](MongoDB---Scality-(Janelia's-KVAutobus))
 * User's Guide
   * [Running DVID](Running-DVID)
   * [Simple Example](Simple-Example)
