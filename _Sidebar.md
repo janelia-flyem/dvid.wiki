@@ -8,7 +8,7 @@ Table of Contents
   * [Developer Installation](Developer-Installation)
   * [Configuring DVID](Configuring-DVID)
   * Storage Backends
-    * [Basho-tuned LevelDB](Basho-Leveldb) (default)
+    * [Basho-tuned LevelDB](Basho-Leveldb)
     * [RocksDB](RocksDB)
     * [Google Storage Bucket Backend](Google Storage)
     * [Google BigTable Backend](BigTable)
