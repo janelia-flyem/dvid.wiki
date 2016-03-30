@@ -10,8 +10,8 @@ Table of Contents
   * Storage Backends
     * [Basho-tuned LevelDB](Basho-Leveldb)
     * [RocksDB](RocksDB)
-    * [Google Storage Bucket Backend](Google Storage)
-    * [Google BigTable Backend](BigTable)
+    * [Google Cloud Storage](Google Storage)
+    * [Google BigTable](BigTable)
     * [MongoDB + Scality](KVAutobus)
 * User's Guide
   * [Running DVID](Running-DVID)
