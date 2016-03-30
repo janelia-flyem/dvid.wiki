@@ -13,6 +13,7 @@ Table of Contents
     * [Google Cloud Storage](Google-Cloud-Storage)
     * [Google BigTable](Google-BigTable)
     * [MongoDB + Scality](MongoDB---Scality-(Janelia's-KVAutobus))
+    * [DVID Store (Planned)](DVID-Store)
 * User's Guide
   * [Running DVID](Running-DVID)
   * [Simple Example](Simple-Example)
