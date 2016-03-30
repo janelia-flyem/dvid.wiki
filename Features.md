@@ -53,11 +53,12 @@ other leveldb variants have been tested successfully in past:
 [Google's open source version](https://code.google.com/p/leveldb/) and
 [HyperLevelDB](https://github.com/rescrv/HyperLevelDB).
 
-[Google Cloud BigTable support was added by Ignacio Tartavull](https://github.com/janelia-flyem/dvid/pull/115) but not throughly tested. [Google Cloud Storage (similar to Amazon S3) backend was added by Steve Plaza](https://github.com/janelia-flyem/dvid/pull/121) and is currently used for [DVID Spark Services](https://github.com/janelia-flyem/DVIDSparkServices).  Use of a petabyte-capable immutable store (MongoDB for ordered indexing + Scality for object store) is being tested at Janelia.  
+[Google Cloud BigTable support was added by Ignacio Tartavull](https://github.com/janelia-flyem/dvid/pull/115) but not throughly tested. [Google Cloud Storage (similar to Amazon S3) backend was added by Steve Plaza](https://github.com/janelia-flyem/dvid/pull/121) and is currently used for [DVID Spark Services](https://github.com/janelia-flyem/DVIDSparkServices).  Use of a petabyte-capable immutable store (MongoDB for ordered indexing + Scality for object store) is being tested at Janelia.
 
 RocksDB and/or ForestDB support is planned. In the past, [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
 [Bolt](https://github.com/boltdb/bolt) were tested, although neither were tuned to work as well as
 the leveldb variants.  
 
-As of Oct 2015, DVID allows specification of different mutable, immutable, and metadata storage engines with datatype authors able to tap into each.
 Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability.
+
+DVID currently allows assignment of different storage engines to each data types and the global metadata (e.g., the DAG).
