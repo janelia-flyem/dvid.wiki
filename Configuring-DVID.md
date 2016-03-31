@@ -4,37 +4,37 @@ DVID configuration is specified in a [TOML](https://github.com/toml-lang/toml) f
 
 A filled-in example might look like this:
 
-        [store]   
-            # Stores can be specified in three ways (default setting required):
-            # store.default  = default storage engine if not otherwise specified
-            # store.metadata = configuration for metadata store
-            # store.datatype = storage engine to use for the given "datatype"
+    [store]   
+        # Stores can be specified in three ways (default setting required):
+        # store.default  = default storage engine if not otherwise specified
+        # store.metadata = configuration for metadata store
+        # store.datatype = storage engine to use for the given "datatype"
     
-            [store.default]
-            engine = "basholeveldb"
-            path = "/demo/dbs/basholeveldb"
+        [store.default]
+        engine = "basholeveldb"
+        path = "/demo/dbs/basholeveldb"
 
-            [store.imagetile]
-            engine = "kvautobus"
-            path = "http://tem-dvid.int.janelia.org:9000"
+        [store.imagetile]
+        engine = "kvautobus"
+        path = "http://tem-dvid.int.janelia.org:9000"
 
-	[server]
-	httpAddress = ":6000"
-	rpcAddress = ":6001"
-	webClient = "/path/to/dvid-console"
+    [server]
+    httpAddress = ":6000"
+    rpcAddress = ":6001"
+    webClient = "/path/to/dvid-console"
 
-	# Who to send email in case of panic
-	[email]
-	notify = ["me@research.org"]
-	username = "me@research.org"
-	password = ""
-	server = "10.1.50.90"
-	port = 25
+    # Who to send email in case of panic
+    [email]
+    notify = ["me@research.org"]
+    username = "me@research.org"
+    password = ""
+    server = "10.1.50.90"
+    port = 25
 
-	[logging]
-	logfile = "/path/to/dvid.log"
-	max_log_size = 500 # MB
-	max_log_age = 360  # days
+    [logging]
+    logfile = "/path/to/dvid.log"
+    max_log_size = 500 # MB
+    max_log_age = 360  # days
 
 The only required configuration is the evolving `[store]` section.  In particular, you must specify a *default* store via the `[store.default]` setting and can optionally specify datatype-specific stores.
 
