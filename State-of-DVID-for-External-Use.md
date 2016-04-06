@@ -1,4 +1,4 @@
-As of the [2016 DVID Hackathon](https://github.com/janelia-flyem/ConnectomeHackathon2016/wiki), we consider DVID suitable for use by our collaborators as well as other research groups.  DVID is used for production research at Janelia as well as collaborators at Dalhousie and Harvard Universities using the base basho-tuned embedded leveldb (combined storage of ~25 TB).
+As of the [2016 DVID Hackathon](https://github.com/janelia-flyem/ConnectomeHackathon2016/wiki) v0.8.1 release, we consider DVID suitable for use by our collaborators as well as other research groups.  DVID is used for production research at Janelia as well as collaborators at Dalhousie and Harvard Universities using the base basho-tuned embedded leveldb (combined storage of ~25 TB).
 
 Notes:
 
