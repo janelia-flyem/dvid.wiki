@@ -14,13 +14,13 @@ A filled-in example might look like this:
         engine = "basholeveldb"
         path = "/demo/dbs/basholeveldb"
 
-        [store.imagetile]
-        engine = "kvautobus"
-        path = "http://tem-dvid.int.janelia.org:9000"
+        #[store.imagetile]
+        #engine = "kvautobus"
+        #path = "http://tem-dvid.int.janelia.org:9000"
 
     [server]
-    httpAddress = ":6000"
-    rpcAddress = ":6001"
+    httpAddress = ":8000"
+    rpcAddress = ":8001"
     webClient = "/path/to/dvid-console"
 
     # Who to send email in case of panic
@@ -38,7 +38,7 @@ A filled-in example might look like this:
 
 The only required configuration is the evolving `[store]` section.  In particular, you must specify a *default* store via the `[store.default]` setting and can optionally specify datatype-specific stores.
 
-The `[server]` section allows you to set the RPC and HTTP ports as well as the path to a web app that comes up when you point a web browser to the root HTTP address.  The `httpAddress` option allows for binding to unique IP addresses. This is crucial for hosting on cloud services such as AWS.
+The `[server]` section allows you to set the RPC and HTTP ports as well as the path to a web app that comes up when you point a web browser to the root HTTP address.  The `httpAddress` option allows for binding to unique IP addresses. This is crucial for hosting on cloud services such as AWS.  Note that some port addresses could be protected on your machine, so if you have trouble getting `http://myserver:port/api/help` in your web browser, try a different (particularly larger) port.  The defaults port 8000 (http) and 8001 (rpc) work well.
 
 The `webClient` property is a path to static website code for DVID administration, etc.  We suggest you download the [dvid console](https://github.com/janelia-flyem/dvid-console) project and set the `webClient` path to its location.  The stock dvid console lets you browse data repos and provides nice graphical representations of the data versions.
 
