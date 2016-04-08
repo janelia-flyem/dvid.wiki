@@ -1,4 +1,4 @@
-For simple user installation, we suggest [using Docker](Installation-via-Docker).  The instructions below are for those who want to modify DVID code. If installing on Ubuntu, please test this quick install script [here](Ubuntu Quick Script).
+For simple user installation, we suggest [using Docker](Installation-via-Docker).  The instructions below are for those who want to modify DVID code. If installing on Ubuntu, please test this [quick install script](Ubuntu Quick Script).
 
 ### One-time Setup
 
