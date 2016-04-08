@@ -50,6 +50,4 @@ git clone https://github.com/janelia-flyem/dvid-console.git
 
 modify /etc/apt/sources.list to install
 
-#uncomment for ec2 AWS stuff
-#sudo apt-get install ec2-api-tools
 ```
