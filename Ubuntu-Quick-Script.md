@@ -1,7 +1,6 @@
 ### DVID Quick Script
 
 ```
-
 sudo apt-get update
 
 
