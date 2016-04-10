@@ -4,7 +4,7 @@ Planned and Existing Features for DVID:
 remote sites using an optional ROI as well as pulled. Each DVID server chooses how much of the data set is 
 held locally. 
 
-_Status:_ Repo push with optional data instance specification added in September 2014 and refactored in April 2016.  See [published one-column repo](http://emdata.janelia.org).  Can push data corresponding to one version ("flattened" push), select particular data instances to push, and also delimit the transmitted data by datatype-specific filters, e.g., "roi" for datatypes that understand voxel space (uint8blk, labelblk, labelvol, imagetile) and "tile" (xy/xz/yz) for imagetile.
+_Status:_ Repo push with optional data instance specification added in September 2014 and refactored in April 2016.  See [published one-column repo](http://emdata.janelia.org).  Can push all repo data or just data corresponding to one version ("flattened" push), select particular data instances to push, and delimit the transmitted data by datatype-specific filters, e.g., "roi" for datatypes that understand voxel space (uint8blk, labelblk, labelvol, imagetile) and "tile" (xy/xz/yz) for imagetile.
 
 **Versioning**: Each version of a DVID repo corresponds to a node in a version DAG 
 (Directed Acyclic Graph). Versions are identified through a UUID that can be composed locally 
