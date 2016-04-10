@@ -1,6 +1,6 @@
 # Overview
 
-*Status: In development, being tested at Janelia, and not ready for external use due to possible breaking changes.*
+**Status: In production use at Janelia.  See [wiki page for outside lab use of DVID](State-of-DVID-for-External-Use).**
 
 DVID is a *distributed, versioned, image-oriented dataservice* written to support 
 [Janelia Research Campus's](http://www.janelia.org) brain imaging, analysis and 
