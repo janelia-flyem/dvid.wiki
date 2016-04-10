@@ -38,8 +38,8 @@ we typically use the generic *keyvalue* data type and store JSON-encoded or bina
 until we understand the desired access patterns and API.  When we outgrow the *keyvalue* type's
 GET, POST, and DELETE operations, we create a custom data type package with a specialized HTTP API.
 
-DVID is primarily written in Go and supports different storage backends, a REST HTTP API,
-and command-line access (likely minimized in near future).  Some components are written in 
+DVID is written in Go and supports different storage backends, a REST HTTP API,
+and command-line access (likely minimized in near future).  Some external, embedded components are written in 
 C, e.g., storage engines like Leveldb and fast codecs like lz4.  DVID has been tested on 
 both MacOS X and Linux (Fedora 16, CentOS 6, Ubuntu) but not on Windows.  It comes out-of-the-box
 with an embedded leveldb for storage although you can configure other storage backends.
