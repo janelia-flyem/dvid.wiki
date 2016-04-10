@@ -4,7 +4,7 @@ Planned and Existing Features for DVID:
 remote sites using an optional ROI as well as pulled. Each DVID server chooses how much of the data set is 
 held locally. 
 
-_Status:_ Repo push with optional data instance specification added in September 2014.  See [published one-column repo](http://emdata.janelia.org).  Production push/pull operations will be added once core data types (particularly 64-bit label handling) are stable.  Simple data push from one DVID server to another will be added March 2016.
+_Status:_ Repo push with optional data instance specification added in September 2014 and refactored in April 2016.  See [published one-column repo](http://emdata.janelia.org).  Can push data corresponding to one version ("flattened" push), select particular data instances to push, and also delimit the transmitted data by datatype-specific filters, e.g., "roi" for datatypes that understand voxel space (uint8blk, labelblk, labelvol, imagetile) and "tile" (xy/xz/yz) for imagetile.
 
 **Versioning**: Each version of a DVID repo corresponds to a node in a version DAG 
 (Directed Acyclic Graph). Versions are identified through a UUID that can be composed locally 
@@ -22,15 +22,14 @@ denormalized key­-value pairs associated with that version node. Views of the s
 consistent.
 
 _Status:_ Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
-Multi-scale 3d is planned with no set timeline.  Rapid label surfaces was implemented but deprecated until integrated 64-bit label type is completed.  Pub/sub framework for syncing is currently used for label voxels and sparse volume synchronization as well as label-aware annotations.  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
+Multi-scale 3d is planned for 2016, hopefully by summer.  Rapid label surfaces was implemented but deprecated until a production client plans to use it.  Pub/sub framework for syncing is currently used for a number of datatypes that need to be coordinated (labelblk, labelvol, annotations).  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
 
 **Flexible Data Types**: DVID provides a well­-defined interface to data type code that can be 
 easily added by users. A DVID server provides HTTP and RPC APIs, versioning, provenance, storage engines, and (in the future) authentication and authorization. It delegates datatype­-specific commands and processing to 
 data type code. As long as a DVID type can return data for its implemented commands, we don’t care how 
 its implemented. 
 
-_Status:_ Variety of voxel types, tiles, labels, label graph, label-aware annotations, key-value, and ROI have been implemented. As an example of a simple proxy datatype, googlevoxels proxies requests between DVID and the Google BrainMaps API, taking care of OAuth2 authentication within the datatype implementation.  A key-value type that uses [IPFS](http://ipfs.io/) is planned so distributed DVIDs could share data although at a higher latency due to peer-to-peer and lookup costs.  A FUSE 
-interface for key-value type working but not heavily used.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/).
+_Status:_ Variety of voxel types, tiles, labels, label graph, label-aware annotations, key-value, and ROI have been implemented. As an example of a simple proxy datatype, googlevoxels proxies requests between DVID and the Google BrainMaps API, taking care of OAuth2 authentication within the datatype implementation.  A key-value type that uses [IPFS](http://ipfs.io/) is planned so distributed DVIDs could share data although at a higher latency due to peer-to-peer and lookup costs.  A FUSE interface for key-value type was working but not used for last year.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/).
 
 **Scalable Storage Engine**: Although DVID may support polyglot persistence
 (i.e., allow use of relational, graph, or NoSQL databases), we are initially focused on 
@@ -61,4 +60,4 @@ the leveldb variants.
 
 Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability.
 
-DVID currently allows assignment of different storage engines to each data types and the global metadata (e.g., the DAG).
+DVID currently allows assignment of different storage engines to each data types and the global metadata (e.g., the DAG).  This allows you to use a smaller, fast storage engine like SSDs for frequently mutating labels.
