@@ -24,7 +24,7 @@ git clone https://github.com/janelia-flyem/dvid .
 export BUILDEM_DIR=/home/buildem
 export PATH=$BUILDEM_DIR/bin:$PATH
 
-export LD_LIBRARY_PATH=$BUILDEM_DIR/lib:$LD_LIBRARY_PATHI
+export LD_LIBRARY_PATH=$BUILDEM_DIR/lib:$LD_LIBRARY_PATH
 
 
 cd $DVIDSRC
