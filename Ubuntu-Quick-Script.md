@@ -1,6 +1,7 @@
 ### DVID Quick Script
 
 ```
+# assume you have installed Go (http://golang.org)
 sudo apt-get update
 
 
@@ -34,7 +35,6 @@ cd build
 cmake -D BUILDEM_DIR=$BUILDEM_DIR ..
 make
 cmake -D BUILDEM_DIR=$BUILDEM_DIR ..
-make
 
 make dvid
 
