@@ -18,9 +18,9 @@ To run DVID:
   % docker run --volumes-from <OPT:VOLUME> -p <PORT>:8000 -it flyem/dvid
   ```
 
-where a docker volume can be specified and the port where DVID will be visible.
+where a docker volume can be specified and the port where DVID will be visible. 
 
-By default, running this container will create an empty DVID database. One can specify a docker volume that contains a DVID db at /var/dvid/db. Note: it is possible to specify a volume directly from the host machine, but it is recommended that the database be wrapped into a volume container for better portability. These volumes are light-weight and actually stored directly on host filesystem on linux or on the VM that runs the containers on Mac and Windows.
+By default, running this container will create an empty DVID database. One can specify a docker volume that contains a DVID db at /var/dvid/db. Note: it is possible to specify a volume directly from the host machine, but it is recommended that the database be wrapped into a volume container for better portability. These volumes are light-weight and actually stored directly on host filesystem on linux or on the VM that runs the containers on Mac and Windows. [Here's more info](https://docs.docker.com/engine/userguide/containers/dockervolumes/#creating-and-mounting-a-data-volume-container) on docker volumes, and why they're useful for containerized databases.
 
 On linux, DVID can be accessed at 127.0.0.1:< PORT >.  For Mac and Windows, DVID is available at the virtual machine address with the specified port.  For convenience, the [dvid-console](https://github.com/janelia-flyem/dvid-console) is installed with dvid.
 
