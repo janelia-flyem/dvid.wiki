@@ -60,4 +60,4 @@ the leveldb variants.
 
 Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability.
 
-DVID currently allows assignment of different storage engines to each data types and the global metadata (e.g., the DAG).  This allows you to use a smaller, fast storage engine like SSDs for frequently mutating labels.
+DVID allows assignment of different storage engines to each data type, data instance, and the global metadata (e.g., the DAG).  This allows you to use a smaller, fast/expensive storage like SSDs for frequently mutating labels while using read-optimized, larger storage for immutable image data.
