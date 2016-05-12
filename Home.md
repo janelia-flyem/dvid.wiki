@@ -42,7 +42,11 @@ DVID is written in Go and supports different storage backends, a REST HTTP API,
 and command-line access (likely minimized in near future).  Some external, embedded components are written in 
 C, e.g., storage engines like Leveldb and fast codecs like lz4.  DVID has been tested on 
 both MacOS X and Linux (Fedora 16, CentOS 6, Ubuntu) but not on Windows.  It comes out-of-the-box
-with an embedded leveldb for storage although you can configure other storage backends.
+with an embedded leveldb for storage although you can configure other storage backends.  DVID allows
+you to assign different storage systems to data instances within a single repo, which allows great flexibility
+in optimizing storage for particular use cases.  For example, easily compressed label data can be
+store in fast, expensive SSDs while larger, immutable grayscale image data can be stored in petabyte-scale
+read-optimized systems.
 
 Command-line and HTTP API documentation can be 
 found in [help constants within packages](https://github.com/janelia-flyem/dvid/blob/master/datatype/labelvol/labelvol.go#L34) or by visiting the **/api/help**
