@@ -1,42 +1,81 @@
 Before running DVID, you can specify the various ports, storage backends, email notification address and mail server in case of crashes, and other run-time options.
 
-DVID configuration is specified in a [TOML](https://github.com/toml-lang/toml) file.  It's an easily readable configuration format that maps unambiguously to a hash table.  There is an [example configuration file](https://github.com/janelia-flyem/dvid/blob/master/config.example.toml) that comes with DVID source code.
+DVID configuration is specified in a [TOML](https://github.com/toml-lang/toml) file.  It's an easily readable configuration format that maps unambiguously to a hash table.  There are [simple](https://github.com/janelia-flyem/dvid/blob/master/config-simple.toml) and [more complex](https://github.com/janelia-flyem/dvid/blob/master/config-full.toml) example configuration files within the DVID source code repository.
 
 A filled-in example might look like this:
 
-    [store]   
-        # Stores can be specified in three ways (default setting required):
-        # store.default  = default storage engine if not otherwise specified
-        # store.metadata = configuration for metadata store
-        # store.datatype = storage engine to use for the given "datatype"
-    
-        [store.default]
-        engine = "basholeveldb"
-        path = "/demo/dbs/basholeveldb"
-
-        #[store.imagetile]
-        #engine = "kvautobus"
-        #path = "http://tem-dvid.int.janelia.org:9000"
-
     [server]
-    httpAddress = ":8000"
-    rpcAddress = ":8001"
-    webClient = "/path/to/dvid-console"
+    httpAddress = "localhost:8000"
+    rpcAddress = "localhost:8001"
+    webClient = "/path/to/webclient"
+    
+    # to return Timing-Allow-Origin headers in response
+    # allowTiming = true
 
-    # Who to send email in case of panic
+    # How new data instance ids are generated.
+    # Is one of "random" or "sequential".  If "sequential" can set "start_instance_id" property.
+    # Use of "random" is a cheap way to have multiple frontend DVIDs use a shared store without
+    # key collisions.
+    instance_id_gen = "sequential"
+    instance_id_start = 100  # new ids start at least from this.
+
+    # Email server to use for notifications and server issuing email-based authorization tokens.
     [email]
-    notify = ["me@research.org"]
-    username = "me@research.org"
-    password = ""
-    server = "10.1.50.90"
+    notify = ["foo@someplace.edu"] # Who to send email in case of panic
+    username = 
+    password = 
+    server = 
     port = 25
 
     [logging]
-    logfile = "/path/to/dvid.log"
+    logfile = "/demo/logs/dvid.log"
     max_log_size = 500 # MB
-    max_log_age = 360  # days
+    max_log_age = 30   # days
 
-The only required configuration is the evolving `[store]` section.  In particular, you must specify a *default* store via the `[store.default]` setting and can optionally specify datatype-specific stores.
+    # Backends can be specified in three ways:
+    #
+    # backend.default  = default storage engine if not otherwise specified
+    # backend.metadata = store to use for metadata
+    # backend.<datatype> = store to use for the given "datatype"
+    # backend."<name>:<uuid>" = store to use for a particular data instance, 
+    #   where uuid is the full UUID of the repo's root.
+    #
+    # If no backend is specified, DVID will return an error unless there is only
+    # one store, which will automatically be backend.default.
+
+    [backend]
+        [backend.default]
+        store = "raid6"
+
+        [backend.labelblk]
+        store = "ssd"
+
+        [backend."grayscale:99ef22cd85f143f58a623bd22aad0ef7]
+        store = "kvautobus"
+
+    
+    # List the different storage systems available for metadata, data instances, etc.
+    # Any nickname can be used for a backend.  In this case, it's "raid6" to reflect
+    # that the directory is on a RAID-6 drive system, "ssd" for a directory mounted on
+    # a SSD, and "kvautobus" for an internal Janelia HTTP dataservice.  Note that all
+    # store properties like "engine" and "path" should be lower-case by convention.
+
+    [store]
+        [store.raid6]
+        engine = "basholeveldb"
+        path = "/data/dbs/basholeveldb"
+ 
+        [store.ssd]
+        engine = "basholeveldb"
+        path = "/datassd/dbs/basholeveldb"
+ 
+        [store.kvautobus]
+        engine = "kvautobus"
+        path = "http://tem-dvid.int.janelia.org:9000"
+        collection = "99ef22cd85f143f58a623bd22aad0ef7"
+        owner = "flyEM"
+
+The only required configuration is the `[store]` section.  In particular, you must specify at least one store.  If you specify more than one store, you must also include the `[backend]` section and set a `[backend.default]` to the default store.
 
 The `[server]` section allows you to set the RPC and HTTP ports as well as the path to a web app that comes up when you point a web browser to the root HTTP address.  The `httpAddress` option allows for binding to unique IP addresses. This is crucial for hosting on cloud services such as AWS.  Note that some port addresses could be protected on your machine, so if you have trouble getting `http://myserver:port/api/help` in your web browser, try a different (particularly larger) port.  The defaults port 8000 (http) and 8001 (rpc) work well.
 
