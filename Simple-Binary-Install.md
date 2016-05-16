@@ -1,1 +1,3 @@
 Pre-compiled versions of DVID can be installed on Linux and Mac systems.  [Download the OS-specific tarball for your system](https://github.com/janelia-flyem/dvid/releases), unpack, and then follow the instructions in the README.
+
+If you run into issues with "too many open files", you'll have to raise the maximum # of open files allowed by your OS.  Follow [this set of tuning instructions](https://github.com/janelia-flyem/dvid/wiki/Developer-Installation#server-tuning-for-big-data-optional-but-recommended) to make sure dvid can process enough http connections.
