@@ -1,0 +1,1 @@
+Pre-compiled versions of DVID can be installed on Linux and Mac systems.  [Download the OS-specific tarball for your system](https://github.com/janelia-flyem/dvid/releases), unpack, and then follow the instructions in the README.
