@@ -42,3 +42,5 @@ To run DVID with this example:
   ```bash
   % docker run --volumes-from fib25db -p 8000:8000 -it flyem/dvid
   ```
+
+If you run into issues with "too many open files", you'll have to raise the maximum # of open files allowed by your OS.  Follow [this set of tuning instructions](https://github.com/janelia-flyem/dvid/wiki/Developer-Installation#server-tuning-for-big-data-optional-but-recommended) to make sure dvid can process enough http connections.
