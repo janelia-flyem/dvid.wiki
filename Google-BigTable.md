@@ -1,4 +1,4 @@
-_(in development)_
+_(very experimental)_
 
 ## Installation
 
