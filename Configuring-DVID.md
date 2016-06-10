@@ -115,7 +115,8 @@ this had to be raised to several thousand even for 50 Gigavoxel repos on Mac.)
 
     % ulimit -n 65535
 
-You can also set max file open limits for a dvid-specific user [by editing appropriate sys files](http://tuxgen.blogspot.com/2014/01/centosrhel-ulimit-and-maximum-number-of.html).
+You can also set max file open limits for a dvid-specific user [by editing appropriate sys files](http://tuxgen.blogspot.com/2014/01/centosrhel-ulimit-and-maximum-number-of.html) and [here's a way
+to do this in ubuntu](http://posidev.com/blog/2009/06/04/set-ulimit-parameters-on-ubuntu/).
 
 Second, disable access-time updates for the mount with your DVID data.  In Linux, you can
 add the *noatime* mounting option to /etc/fstab for the partition holding your data.
