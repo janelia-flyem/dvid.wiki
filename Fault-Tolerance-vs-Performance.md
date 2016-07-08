@@ -1,5 +1,7 @@
 DVID is being developed as a tool for scientific research at Janelia.  Our workflows can be tailored to achieve good performance while avoiding issues sidestepped by DVID in order to make code simpler or more performant.  This page tries to document tradeoffs made during the development of DVID, both as items for review when we have more manpower as well as being explicit about edge cases where DVID may act unexpectedly.
 
+In the near future, we plan on implementing a *mutation log* where each mutation gets a unique mutation ID.  Denormalizations will be driven off this mutation log using the internal pub/sub system; each data instance can subscribe to changes in other data instances, allowing an eventually consistent view of data.
+
 ### Properties of data instances
 
 Data instances may have mutable properties such as "spatial extents" of a labelblk or "maximum label" of a labelvol.  When putting new data, it can be quite expensive to save these properties on every mutation of the underlying data instance or use transactions to guarantee the properties are transactionally committed with respect to data changes.
