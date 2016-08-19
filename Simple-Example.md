@@ -20,7 +20,7 @@ In earlier versions of DVID, creation of a DVID datastore was an explicit `creat
 
 The "-verbose" option makes DVID quite chatty, logging almost all of its requests and timing information.
 
-    % dvid -verbose serve /path/to/datastore/dir
+    % dvid -verbose serve /path/to/config.toml
 
 Open another terminal and run "dvid help" again.  You'll see more information because DVID can
 detect a running server and describe the data types available.  You can also ask for just the
@@ -33,6 +33,14 @@ Note that there is one DVID process handling requests on the RPC and HTTP ports 
     % dvid -rpc=:6001 types
 
 The above DVID command contacts the server listening at RPC port 6001 and asks for its types.  The commands below must include the `rpc` option if you are connecting to a DVID server with a non-default RPC port.
+
+### Stopping the Server
+
+While DVID catches various termination signals, it's possible that abrupt termination could cause corruption of operations being processed, so we recommend using the "shutdown" command:
+
+    % dvid -rpc=:6001 shutdown
+
+This will clean up the service and wait a few seconds for outstanding processing to finish.
 
 ### DVID API Documentation
 
