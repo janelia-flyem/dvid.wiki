@@ -24,4 +24,5 @@ Table of Contents
   * [Backup](Backup)
 * Developer's Guide
   * [Go Documentation](https://godoc.org/github.com/janelia-flyem/dvid)
+  * [Real-time Memory Profiling](Memory-Profiling)
   * [Reliability Notes](Fault-Tolerance-vs-Performance)
