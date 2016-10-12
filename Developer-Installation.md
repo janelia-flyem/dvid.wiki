@@ -11,7 +11,7 @@ Make sure you have the basic requirements:
 * [Go compiler](http://golang.org).  We recommend the most recent version of Go (currently 1.7.1).
 * [CMake](http://www.cmake.org/cmake/resources/software.html)
 * [git](http://git-scm.com/downloads), version >= 1.8 is recommended (git 1.7 is known to have issues fetching some buildem and Go packages).
-* [mercurial](http://mercurial.selenic.com/)
+* [mercurial](https://www.mercurial-scm.org/)
 
 Both git and mercurial are used by the Go toolchain to download packages.
 
