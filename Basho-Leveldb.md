@@ -3,3 +3,5 @@ The [basho-tuned leveldb embedded database](https://github.com/basho/leveldb) is
 The various leveldb options are set in the basholeveldb driver under the **storage** package.
 
 The [*dvid-backup* utility](Backup) assumes a leveldb directory store, takes a snapshot of the immutable files after server shutdown, and rsyncs to a backup location.
+
+So far we have been really pleased with the performance and reliability of this system and commend its developers from [the Basho team](https://github.com/basho/leveldb) for their great work and time answering questions.
