@@ -4,7 +4,7 @@ Planned and Existing Features for DVID:
 remote sites using an optional ROI as well as pulled. Each DVID server chooses how much of the data set is 
 held locally. 
 
-_Status:_ Repo push with optional data instance specification added in September 2014 and refactored in April 2016.  See [published one-column repo](http://emdata.janelia.org).  Can push all repo data or just data corresponding to one version ("flattened" push), select particular data instances to push, and delimit the transmitted data by datatype-specific filters, e.g., "roi" for datatypes that understand voxel space (uint8blk, labelblk, labelvol, imagetile) and "tile" (xy/xz/yz) for imagetile.
+_Status:_ Repo push with optional data instance specification added in September 2014 and refactored in April 2016.  See [published one-column repo](http://emdata.janelia.org).  Can push all repo data or just data corresponding to one version ("flattened" push), select particular data instances to push, and delimit the transmitted data by datatype-specific filters, e.g., "roi" for datatypes that understand voxel space (uint8blk, labelblk, labelvol, imagetile) and "tile" (xy/xz/yz) for imagetile.  Performance of push/clone operations is not impressive as of Oct 2016 and we believe creation of the [DVID Store](https://github.com/janelia-flyem/dvid/wiki/DVID-Store) will greatly improve all distribution operations.
 
 **Versioning**: Each version of a DVID repo corresponds to a node in a version DAG 
 (Directed Acyclic Graph). Versions are identified through a UUID that can be composed locally 
@@ -22,7 +22,7 @@ denormalized key­-value pairs associated with that version node. Views of the s
 consistent.
 
 _Status:_ Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
-Multi-scale 3d is planned for 2016, hopefully by summer.  Rapid label surfaces was implemented but deprecated until a production client plans to use it.  Pub/sub framework for syncing is currently used for a number of datatypes that need to be coordinated (labelblk, labelvol, annotations).  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
+Multi-scale 3d is being introduced Oct 2016 via synced instances for each level of resolution.  Rapid label surfaces was implemented but deprecated until a production client plans to use it.  Pub/sub framework for syncing is currently used for a number of datatypes that need to be coordinated (labelblk, labelvol, labelsz, annotations).  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
 
 **Flexible Data Types**: DVID provides a well­-defined interface to data type code that can be 
 easily added by users. A DVID server provides HTTP and RPC APIs, versioning, provenance, storage engines, and (in the future) authentication and authorization. It delegates datatype­-specific commands and processing to 
