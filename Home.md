@@ -10,7 +10,7 @@ visualization efforts.   It's goal is to provide:
 * The ability to use a variety of storage systems by either creating a data type for that system or using a storage engine, currently limited to ordered key/value databases.
 * A framework for thinking of distribution and versioning of data similar to distributed version 
 control systems like [git](http://git-scm.com).
-* A stable science-driven API that can be implemented either by native DVID data types and storage engines or by proxying to other connectomics services like Google BrainMaps or OpenConnectome.
+* A stable [science-driven API](https://github.com/janelia-flyem/dvid/wiki/Simple-Example#dvid-api-documentation) that can be implemented either by native DVID data types and storage engines or by proxying to other connectomics services like Google BrainMaps or OpenConnectome.
 
 ![High-level architecture of DVID](https://raw.github.com/janelia-flyem/janelia-flyem.github.com/master/images/dvid-highlevel.png)
 
