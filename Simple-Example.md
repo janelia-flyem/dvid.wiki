@@ -63,6 +63,8 @@ Documentation for direct HTTP API access can be found in two places:
 
 The first help page describes the most basic HTTP commands like creating a repo, creating a data instance, etc.  That page also includes links to each supported datatype and its HTTP API.
 
+For the rest of this simple example, we will use dvid on a command line rather than the HTTP API.  Certain features like deleting a repo or data instance can only be accessed via the command line at this time.  After we introduce an authentication/authorization system into DVID, we'll add a HTTP-only simple example page.
+
 ### Create a new repository (repo)
 
 One DVID server can manage different repositories (repos), each of which correspond to a set of
