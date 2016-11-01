@@ -50,11 +50,18 @@ This will clean up the service and wait a few seconds for outstanding processing
 
 ### DVID API Documentation
 
-Remember that the DVID API documentation can be found (using a browser) at: 
+The DVID API documentation can be found (using a browser) at: 
 
      [HTTP address of DVID]/api/help.
 
-The help pages are embedded in every DVID server and should be the most current documentation for the command-line and HTTP API associated with each data type.
+The help pages are embedded in every DVID server and should be the most current documentation for the command-line and HTTP API associated with each data type.  If you are writing a client for DVID, you can either directly access the HTTP API or use [a DVID client library that wraps the HTTP API in C++ or python](https://github.com/janelia-flyem/libdvid-cpp).
+
+Documentation for direct HTTP API access can be found in two places:
+
+     [HTTP address of DVID]/api/help.
+     [HTTP address of DVID]/api/help/[datatype name]
+
+The first help page describes the most basic HTTP commands like creating a repo, creating a data instance, etc.  That page also includes links to each supported datatype and its HTTP API.
 
 ### Create a new repository (repo)
 
