@@ -6,6 +6,8 @@ Notes:
 
 * We might release a RocksDB driver in the future and, depending on the results of benchmarking, migrate our production databases from basho-tuned leveldb to RocksDB.  Migration can be done using the dvid "push" command but will take time for multi-TB databases.  A RocksDB store will allow use of DVID natively on Windows platform.
 
+* We continue to explore cloud-based data storage for DVID.  A test system using Google Cloud Storage has successfully been used for large-scale segmentation runs.  A long-term goal is to have simple DVID deployments for outside collaborators using Google and/or Amazon cloud services.
+
 * [Backups](https://github.com/janelia-flyem/dvid/wiki/Backup) should be made regularly.  This currently requires shutdown of DVID for less than 10 seconds while a snapshot is made and an rsync process is run in background.  Once the base storage backend is switched to RocksDB, we will provide an online backup solution.
 
 * Authentication and Authorization are not currently available in DVID.  This is slightly mitigated by the versioned nature of DVID and the fact that committed data cannot be changed via the HTTP API.  Repos and data instances can be deleted but only through the command line, and an optional repo passcode can be used to authenticate delete commands.  Lightweight authentication and authorization support is planned using something like [password-less tokens](https://passwordless.net/).  We will only choose a solution that minimally impacts performance of DVID queries.
