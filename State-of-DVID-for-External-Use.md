@@ -4,7 +4,7 @@ Notes:
 
 * We do not guarantee support for outside groups given the limited manpower allocated to DVID at this time.  Open source contributions are very welcome.
 
-* We will release a RocksDB driver in the near future and, depending on the results of benchmarking, might migrate our production databases from basho-tuned leveldb to RocksDB.  Migration can be done using the dvid "push" command but will take time for multi-TB databases.  A RocksDB store will allow use of DVID natively on Windows platform.
+* We might release a RocksDB driver in the future and, depending on the results of benchmarking, migrate our production databases from basho-tuned leveldb to RocksDB.  Migration can be done using the dvid "push" command but will take time for multi-TB databases.  A RocksDB store will allow use of DVID natively on Windows platform.
 
 * [Backups](https://github.com/janelia-flyem/dvid/wiki/Backup) should be made regularly.  This currently requires shutdown of DVID for less than 10 seconds while a snapshot is made and an rsync process is run in background.  Once the base storage backend is switched to RocksDB, we will provide an online backup solution.
 
