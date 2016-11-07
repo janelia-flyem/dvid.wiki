@@ -2,7 +2,7 @@ _(planned)_
 
 A petabyte-scale DVID-tuned datastore is in the planning stages.  While building out DVID, it's clear that versioning allows us to keep the majority of the data within an immutable store.
 
-Immutable stores are for write-once data and can achieve higher performance for less money because the store doesn't have to worry about mutating data.  For example, caching becomes easier and the store doesn't have to worry about distributed transactions.  There is a natural match between mutable and immutable datastores and how DVID thinks of versioned data as a directed acyclic graph (DAG):
+Immutable stores are for write-once data and can achieve higher performance for less money because the store doesn't have to worry about mutating data.  For example, an extremely compact, in-memory, static index can be generated.  Also, caching becomes easier and the store doesn't have to worry about distributed transactions.  There is a natural match between mutable and immutable datastores and how DVID thinks of versioned data as a directed acyclic graph (DAG):
 
 ![Versioning using DAG fits mutable/immutable stores](https://raw.github.com/janelia-flyem/janelia-flyem.github.com/master/images/dag-immutable.png)
 
