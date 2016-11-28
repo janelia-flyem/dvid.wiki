@@ -3,7 +3,7 @@ Table of Contents
 * [DVID Overview](Home)
 * [Features](Features)
 * [Philosophy](Philosophy)
-* [Use of DVID](State-of-DVID-for-External-Use)
+* [External Use of DVID](State-of-DVID-for-External-Use)
 * Installation
   * [Simple Binary Install](Simple-Binary-Install)
   * [Simple Docker Install](Installation-via-Docker)
