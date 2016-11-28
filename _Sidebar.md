@@ -3,6 +3,7 @@ Table of Contents
 * [DVID Overview](Home)
 * [Features](Features)
 * [Philosophy](Philosophy)
+* [DVID Flexibility and Comparisons](DVID-Flexibility-and-Comparisons)
 * [External Use of DVID](State-of-DVID-for-External-Use)
 * Installation
   * [Simple Binary Install](Simple-Binary-Install)
