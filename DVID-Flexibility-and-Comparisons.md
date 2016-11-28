@@ -18,7 +18,7 @@ The simplest solution is to use a fast, tested web server like nginx and a simpl
 
 You could write the web server using languages optimal for developing HTTP servers like the Go language, where creation of a production HTTP server takes little more than a few lines of code.  This would allow you to provide a more subtle mapping between the exact HTTP API format and how you store tile data on disk.  It also would give you more control over how the data is stored on disk and how you will send it to your clients.
 
-DVID provides a tile serving implementation similar to the above Go server via its `imagetile` datatype, where the tile data is now stored in a database, cloud service, or in the future, even a generic file system.
+DVID provides a tile serving implementation similar to the above Go server via its `imagetile` datatype, where the tile data is now stored in a database, cloud service, or in the future, even a generic file system.  The `imagetile` implementation also lets you make arbitrary 2d image requests (within the same plane) that will be automatically fulfilled by gathering the intersecting tiles.
 
 In each of the above cases, a tile generation system would store tile data into specific files or via a POST /tile call to DVID.  (DVID can generate tiles directly, but for large-scale production, we recommend doing [tile generation externally and then storing the results via a POST /tile](https://github.com/janelia-flyem/dvid/wiki/Tile-Generation#generating-the-tiles-large-scale).
 
