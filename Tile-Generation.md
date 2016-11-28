@@ -17,7 +17,7 @@ You want to create a tile specification that makes sure at level 0 you have full
 
 Note that each specified `Resolution` and `TileSize` has three components because we could tile in XY, XZ, and YZ.
 
-### Generating the tiles (small scale)
+### Generating the tiles (small dataset)
 
 DVID's `imagetile` type has a built-in tile generation system.  In the future, we'll provide some hooks to run a clustered tiler outside of DVID to free up DVID from excessive computation.
 
@@ -29,6 +29,6 @@ Then, [start the tile generation by loading the tile specifications](https://git
 
     % dvid -stdin node 3f8c mytiles generate planes=xy < /path/to/tilespec.json
 
-### Generating the tiles (large-scale)
+### Generating the tiles (large dataset)
 
 Depending on the size of the source data, the above tile generation can take quite a bit of time for a single DVID server.  For example, multi-terabyte grayscale volumes can take days to generate just the XY tiles.  Clearly, a clustered solution is needed to bring this down to hours.  We typically use clustered tile generation at Janelia, storing tiles from each cluster server and then setting the metadata with a final POST to the imagetile API "metadata" endpoint.  If using a distributed storage backend with its own API (e.g., Google Cloud Storage), you can parallelize tile generation by directly storing tiles into the storage backend after getting the necessary key via an imagetile "tilekey" endpoint GET.
