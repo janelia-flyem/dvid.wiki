@@ -34,6 +34,10 @@ Note that there is one DVID process handling requests on the RPC and HTTP ports 
 
 The above DVID command contacts the server listening at RPC port 6001 and asks for its types.  The commands below must include the `rpc` option if you are connecting to a DVID server with a non-default RPC port.
 
+Once you start a DVID server, you can get help on server-supported commands, in this case from a server operating at the default ports (so no `-rpc` flag is necessary):
+
+    % dvid help server
+
 In addition to the dvid command-line requests you can enter into the terminal, you can also use the larger HTTP API from either a browser (by entering the URL into the address bar) or via a command-line program like [httpie](https://httpie.org/) (recommended) or `curl` (usually already installed in most systems but more unwieldy than httpie).  For example, supported dvid types can be retrieved via the HTTP API endpoint `/api/server/types`:
 
     % curl http://localhost:6000/api/server/types
