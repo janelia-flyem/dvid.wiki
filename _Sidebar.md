@@ -22,6 +22,7 @@ Table of Contents
   * [Simple Example](Simple-Example)
   * [Tile Generation](Tile-Generation)
   * [Creating Labels](Creating-Label-Data)
+  * [Keeping Track of Versions](Keeping-Track-of-Versions)
   * [Backup](Backup)
 * Developer's Guide
   * [How to do DVID development](How-to-do-DVID-development)
