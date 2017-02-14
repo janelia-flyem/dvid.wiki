@@ -108,6 +108,14 @@ implemented by some code that determines that data type's commands, HTTP API, an
 and retrieving data.  The data type implementation is uniquely identified by the URL of that
 implementation's package or file.
 
+For almost all commands, there's a HTTP API equivalent that you can find by browsing `/api/help` or
+`/api/help/myGreatDatatype`.  In the case of creating a data instance, you can POST JSON to
+`/api/repo/{uuid}/instance`.  This can be easily done using the [httpie command](https://github.com/jkbrzt/httpie) (or *curl*, not shown):
+
+    % echo "{\"typename\": \"keyvalue\", \"dataname\": \"mydata\"}" | http POST http://path-to-dvid/api/repo/c7/instance
+
+The above creates a new `keyvalue` data instance with name "mydata", rooted at the UUID `c7`.
+
 ### Get data type-specific help
 
 Since each data type has its own set of commands and HTTP API, we need to know what's available
