@@ -22,10 +22,10 @@ with a github-like web client + server that can push/pull data to a collaborator
 Although DVID is easily extensible by adding custom *data types*, each of which fulfill a
 minimal interface (e.g., HTTP request handling), DVID's initial focus is on efficiently handling data essential for Janelia's connectomics research:
 
-* image and 64-bit label 3d volumes
+* image and 64-bit label 3d volumes, including multiscale support
 * 2d images in XY, XZ, YZ, and arbitrary orientation
 * multiscale 2d images in XY, XZ, and YZ, similar to quadtrees
-* low-latency sparse volumes corresponding to each unique label in a volume
+* low-latency sparse volumes corresponding to each unique label in a volume, that can be merged or split
 * point annotations (e.g., synapse elements) that can be quickly accessed via subvolumes or labels
 * label graphs
 * regions of interest represented via a coarse subdivision of space using block indices
@@ -39,14 +39,15 @@ until we understand the desired access patterns and API.  When we outgrow the *k
 GET, POST, and DELETE operations, we create a custom data type package with a specialized HTTP API.
 
 DVID is written in Go and supports different storage backends, a REST HTTP API,
-and command-line access (likely minimized in near future).  Some external, embedded components are written in 
-C, e.g., storage engines like Leveldb and fast codecs like lz4.  DVID has been tested on 
-both MacOS X and Linux (Fedora 16, CentOS 6, Ubuntu) but not on Windows.  It comes out-of-the-box
-with an embedded leveldb for storage although you can configure other storage backends.  DVID allows
-you to assign different storage systems to data instances within a single repo, which allows great flexibility
-in optimizing storage for particular use cases.  For example, easily compressed label data can be
-store in fast, expensive SSDs while larger, immutable grayscale image data can be stored in petabyte-scale
-read-optimized systems.
+and command-line access (likely minimized in near future).  Some components written in 
+C, e.g., storage engines like Leveldb and fast codecs like lz4, are embedded or linked as a library.
+
+DVID has been tested on MacOS X, Linux (Fedora 16, CentOS 6, Ubuntu), and 
+[Windows 10+ Bash Shell](https://msdn.microsoft.com/en-us/commandline/wsl/about).  
+It comes out-of-the-box with an embedded leveldb for storage although you can configure other storage backends.
+
+If you just need nd-array access, consider [DICED](https://github.com/janelia-flyem/diced#diced-diced-is-cloud-enabled-dvid-), which provides a simple python numpy interface to the main image/label datatypes in DVID.
+Because of the limited datatypes within DICED, petabyte-scale distributed computing support for mutations will be available sooner in DICED than for the full range of datatypes in DVID.
 
 Command-line and HTTP API documentation can be 
 found in [help constants within packages](https://github.com/janelia-flyem/dvid/blob/master/datatype/labelvol/labelvol.go#L34) or by visiting the **/api/help**
