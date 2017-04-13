@@ -43,8 +43,7 @@ and command-line access (likely minimized in near future).  Some components writ
 C, e.g., storage engines like Leveldb and fast codecs like lz4, are embedded or linked as a library.
 
 DVID has been tested on MacOS X, Linux (Fedora 16, CentOS 6, Ubuntu), and 
-[Windows 10+ Bash Shell](https://msdn.microsoft.com/en-us/commandline/wsl/about).  
-It comes out-of-the-box with an embedded leveldb for storage although you can configure other storage backends.
+[Windows 10+ Bash Shell](https://msdn.microsoft.com/en-us/commandline/wsl/about).  It comes out-of-the-box with an embedded leveldb for storage although you can configure other storage backends.
 
 If you just need nd-array access, consider [DICED](https://github.com/janelia-flyem/diced#diced-diced-is-cloud-enabled-dvid-), which provides a simple python numpy interface to the main image/label datatypes in DVID.
 Because of the limited datatypes within DICED, petabyte-scale distributed computing support for mutations will be available sooner in DICED than for the full range of datatypes in DVID.
