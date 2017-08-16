@@ -44,3 +44,7 @@ Create a VM instance using the desired hardware configuration:
 1. Check 'Allow http traffic'
 2. Check 'Allow API access to all Google Cloud services in the same project.' so that Google buckets can be accessed from the VM.  This assumes that the VM account holder has read/write permission to the bucket.
 
+### Running DVID outside of Google
+
+To access Google Cloud Storage, the machine / environment running DVID should have access to google services.  One should just use application default credentials so that DVID is given access to everything.  There are instructions here: [https://developers.google.com/identity/protocols/application-default-credentials](https://developers.google.com/identity/protocols/application-default-credentials).  The easiest solution is to set the GOOGLE_APPLICATION_CREDENTIALS environment to point to a JSON that can be downloaded from the developers console.
+ 
