@@ -2,16 +2,16 @@ A mutation log was introduced to capture high-level mutation operations (e.g., s
 
 The mutation log is written as a binary stream of data with the following structure: 
 
-entryType 1 (uint16 - enum for each type of protobuf-defined entry)
-entrySize 1 (uint32 - giving # bytes for the serialization of this entry)
-entryData 1 (byte array of length “entrySize” that is the protobuf3 serialization)
-entryType 2
-entrySize 2
-entryData 2
-…
-entryType n
-entrySize n
-entryData n
+    entryType 1 (uint16 - enum for each type of protobuf-defined entry)
+    entrySize 1 (uint32 - giving # bytes for the serialization of this entry)
+    entryData 1 (byte array of length “entrySize” that is the protobuf3 serialization)
+    entryType 2
+    entrySize 2
+    entryData 2
+    …
+    entryType n
+    entrySize n
+    entryData n
 
 The enum for entry types is here:
 
