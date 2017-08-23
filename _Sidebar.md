@@ -30,3 +30,4 @@ Table of Contents
   * [Go Documentation](https://godoc.org/github.com/janelia-flyem/dvid)
   * [Real-time Memory Profiling](Memory-Profiling)
   * [Reliability Notes](Fault-Tolerance-vs-Performance)
+  * [Parsing the Mutation Log](Parsing-the-Mutation-Log)
