@@ -12,7 +12,7 @@ If DVID was installed correctly, you should be able to ask dvid for help:
 
 ### Configure DVID
 
-[Read the Configuration](Configuring DVID) wiki page and make sure you have a valid configuration TOML file, say at `/path/to/config.toml`.  For this simple example, you can skip specifying any `[logging]` options so DVID will log directly to standard output.
+[[Read the Configuration|Configuring DVID]] wiki page and make sure you have a valid configuration TOML file, say at `/path/to/config.toml`.  For this simple example, you can skip specifying any `[logging]` options so DVID will log directly to standard output.
 
 In earlier versions of DVID, creation of a DVID datastore was an explicit `create` command.  However the current version of DVID will auto-create any local database if a database does not exist at the local database path in the configuration TOML.  Obviously, data service backends (e.g., Janelia KVAutobus service or Google data services) are permanent and do not require creation.
 
