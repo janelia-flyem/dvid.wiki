@@ -109,7 +109,7 @@ time for all files.  See [this explanation on the basho page](http://docs.basho.
 
 First, make sure you allow a sufficient number of open files.  This can be checked via the 
 "ulimit -n" command in Linux and Mac.  We suggest raising this to 65535 on Linux and at least
-8192 on a Mac.  Please see [this page for setting ulimit on Mac](http://unix.stackexchange.com/questions/108174/how-to-persist-ulimit-settings-in-osx-mavericks).  You might have to modify the
+8192 on a Mac.  Please see [this page for setting ulimit on Mac](https://stackoverflow.com/questions/42738899/setting-maxfile-on-os-x-macos-programmatically).  You might have to modify the
 (1024 has proven sufficient for Teravoxel repos on 64-bit Linux using standard leveldb but 
 this had to be raised to several thousand even for 50 Gigavoxel repos on Mac.)
 
