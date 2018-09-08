@@ -15,7 +15,7 @@ Table of Contents
     * [RocksDB](RocksDB)
     * [Google Cloud Storage](Google-Cloud-Storage)
     * [Google BigTable](Google-BigTable)
-    * [OpenStack Swift]{OpenStack-Swift)
+    * [OpenStack Swift](OpenStack-Swift)
     * [MongoDB + Scality](MongoDB---Scality-(Janelia's-KVAutobus))
     * [DVID Store (Planned)](DVID-Store)
 * User's Guide
