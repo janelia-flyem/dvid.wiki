@@ -24,6 +24,10 @@ By default, running this container will create an empty DVID database. One can s
 
 On linux, DVID can be accessed at 127.0.0.1:< PORT >.  For Mac and Windows, DVID is available at the virtual machine address with the specified port.  For convenience, the [dvid-console](https://github.com/janelia-flyem/dvid-console) is installed with dvid.
 
+#### Note about RAM
+
+If you're using Docker for Mac (or Windows), then the Docker Engine does not have access to all of the RAM on the host machine.  By default, the Docker Engine is configured to use up to 2 GB of RAM.  We recommend setting this to at least 4 GB.  On Mac: From the Docker menu at the top of your screen, select "Preferences" and find the "Advanced" tab. Set Memory to something reasonable (e.g. at least 4 GB).
+
 ### Running DVID with a Large Dataset Example
 
 We created a docker volume for a part of the FIB-SEM medulla dataset.  This includes image segmentation (not completely edited) and grayscale data.  To retrieve the volume:
