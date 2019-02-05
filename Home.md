@@ -32,6 +32,8 @@ minimal interface (e.g., HTTP request handling), DVID's initial focus is on effi
 * label graphs
 * regions of interest represented via a coarse subdivision of space using block indices
 * 2d and 3d image and label data using Google BrainMaps API and other cloud-based services
+* supervoxel-aware blobstore that can return tar files for all supervoxel-based data associated with a label
+* key-values which can be used like a versioned file system
 
 Each of the above is handled by built-in data types via a
 [Level 2 REST HTTP API](http://martinfowler.com/articles/richardsonMaturityModel.html)
@@ -40,6 +42,10 @@ we typically use the generic *keyvalue* data type and store JSON-encoded or bina
 until we understand the desired access patterns and API.  When we outgrow the *keyvalue* type's
 GET, POST, and DELETE operations, we create a custom data type package with a specialized HTTP API.
 
+DVID can write mutation and activity logs to Kafka.  At Janelia, we process activity logs in kafka to view DVID performance in Kibana.
+
+![Snapshot of Kibana view of DVID performance analysis](https://raw.github.com/janelia-flyem/janelia-flyem.github.com/master/images/dvid-kibana-example.png)
+
 DVID is written in Go and supports different storage backends, a REST HTTP API,
 and command-line access (likely minimized in near future).  Some components written in 
 C, e.g., storage engines like Leveldb and fast codecs like lz4, are embedded or linked as a library.
@@ -47,11 +53,7 @@ C, e.g., storage engines like Leveldb and fast codecs like lz4, are embedded or 
 DVID has been tested on MacOS X, Linux (Fedora 16, CentOS 6, Ubuntu), and 
 [Windows 10+ Bash Shell](https://msdn.microsoft.com/en-us/commandline/wsl/about).  It comes out-of-the-box with an embedded leveldb for storage although you can configure other storage backends.
 
-If you just need nd-array access, consider [DICED](https://github.com/janelia-flyem/diced#diced-diced-is-cloud-enabled-dvid-), which provides a simple python numpy interface to the main image/label datatypes in DVID.
-We are rethinking how to provide a simpler nd-array access.
-
 Command-line and HTTP API documentation can be 
 found in [help constants within packages](https://github.com/janelia-flyem/dvid/blob/master/datatype/labelvol/labelvol.go#L34) or by visiting the **/api/help**
 HTTP endpoint on a running DVID server.
 
-![Web app for 3d inspection being served from and sending requests to DVID](https://raw.githubusercontent.com/janelia-flyem/dvid/master/images/webapp.png)
