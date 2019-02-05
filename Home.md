@@ -2,6 +2,8 @@
 
 **Status: In production use at Janelia.  See [wiki page for outside lab use of DVID](State-of-DVID-for-External-Use).**
 
+The best overview is the [DVID Paper](https://www.frontiersin.org/article/10.3389/fncir.2019.00005) (Jan 2019).
+
 DVID is a *distributed, versioned, image-oriented dataservice* written to support 
 [Janelia Research Campus's](http://www.janelia.org) brain imaging, analysis and 
 visualization efforts.   It's goal is to provide:
@@ -46,7 +48,7 @@ DVID has been tested on MacOS X, Linux (Fedora 16, CentOS 6, Ubuntu), and
 [Windows 10+ Bash Shell](https://msdn.microsoft.com/en-us/commandline/wsl/about).  It comes out-of-the-box with an embedded leveldb for storage although you can configure other storage backends.
 
 If you just need nd-array access, consider [DICED](https://github.com/janelia-flyem/diced#diced-diced-is-cloud-enabled-dvid-), which provides a simple python numpy interface to the main image/label datatypes in DVID.
-Because of the limited datatypes within DICED, petabyte-scale distributed computing support for mutations will be available sooner in DICED than for the full range of datatypes in DVID.
+We are rethinking how to provide a simpler nd-array access.
 
 Command-line and HTTP API documentation can be 
 found in [help constants within packages](https://github.com/janelia-flyem/dvid/blob/master/datatype/labelvol/labelvol.go#L34) or by visiting the **/api/help**
