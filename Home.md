@@ -14,7 +14,7 @@ visualization efforts.   It's goal is to provide:
 control systems like [git](http://git-scm.com).
 * A stable [science-driven API](https://github.com/janelia-flyem/dvid/wiki/Simple-Example#dvid-api-documentation) that can be implemented either by native DVID data types and storage engines or by proxying to other connectomics services like Google BrainMaps or OpenConnectome.
 
-![High-level architecture of DVID](https://raw.github.com/janelia-flyem/janelia-flyem.github.com/master/images/dvid-highlevel.png)
+![High-level architecture of DVID](https://github.com/janelia-flyem/dvid/blob/master/images/dvid-highlevel.png)
 
 DVID aspires to be a "github for large image-oriented data" because each DVID
 server can manage multiple repositories, each of which contains an image-oriented repo
