@@ -54,7 +54,11 @@ _Status:_ Pub/sub framework for syncing is currently used for a number of dataty
 
 Deprecated: Multi-scale 3d was first introduced Oct 2016 via synced instances for each level of resolution but now is handled via all-in-one datatypes like labelmap/labelarray.  Rapid label surfaces (labelsurf) was implemented but deprecated until a production client plans to use it.
 
-**Mutation and Activity Logging**: DVID added extensive use of kafka for both activity and mutation logging.  Activity logging from kafka is processed and eventually visualized via [Kibana](https://www.elastic.co/products/kibana) where we can track DVID server performance.  Analysis-focused connectomics systems like (NeuPrint)[https://github.com/connectome-neuprint/neuPrint] can be updated by subscribing to the mutations log.
+**Mutation and Activity Logging**: DVID added extensive use of kafka for both activity and mutation logging.  Activity logging from kafka is processed and eventually visualized via [Kibana](https://www.elastic.co/products/kibana) where we can track DVID server performance. 
+
+![Example of Kibana to track DVID performance via kafka activity log](https://github.com/janelia-flyem/janelia-flyem.github.com/blob/master/images/dvid-kibana-example.png) 
+
+Analysis-focused connectomics systems like (NeuPrint)[https://github.com/connectome-neuprint/neuPrint] can be updated by subscribing to the mutations log.
 
 _Status:_ We are still experimenting with the best way to log mutations and allow easy access to the data stream by other tools.
 
