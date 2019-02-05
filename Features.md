@@ -14,20 +14,10 @@ mercurial. Provenance is kept in the DAG.
 
 _Status:_ Versioning is currently used for FlyEM production tasks.  Conflict-free merging (versions are disjoint at key-value pair level) has been implemented but not thoroughly tested or even used as a routine part of the Janelia production workflow.  There is some question whether sophisticated merging tools should be an intrinsic part of DVID or an external client of DVID that can read data from nodes and generate merged data into a child node.
 
-**Denormalized Views**: For any node in the version DAG, we can choose to create denormalized 
-views that accelerate particular access patterns. For example, imagetile (quadtree) data 
-can be created for XY, XZ, and YZ orthogonal views or sparse volumes can compactly describe a neuron. 
-The extra denormalized data is kept in the datastore until a node is archived, which removes all 
-denormalized key­-value pairs associated with that version node. Views of the same data will be eventually 
-consistent.
-
-_Status:_ Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. 
-Multi-scale 3d is being introduced Oct 2016 via synced instances for each level of resolution.  Rapid label surfaces was implemented but deprecated until a production client plans to use it.  Pub/sub framework for syncing is currently used for a number of datatypes that need to be coordinated (labelblk, labelvol, labelsz, annotations).  We are also looking at other methods of guaranteeing synced data using either [provably eventually consistent denormalization](http://www.confluent.io/blog/2015/03/04/turning-the-database-inside-out-with-apache-samza/) or [distributed transactions as in CockroachDB](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md#message-queues).
-
-**Flexible Data Types**: DVID provides a well­-defined interface to data type code that can be 
+**Flexible Data Types**: DVID provides a well­-defined interface to datatype code that can be 
 easily added by users. A DVID server provides HTTP and RPC APIs, versioning, provenance, storage engines, and (in the future) authentication and authorization. It delegates datatype­-specific commands and processing to 
-data type code. As long as a DVID type can return data for its implemented commands, we don’t care how 
-its implemented. 
+datatype code. As long as a DVID type can return data for its implemented commands, we don’t care how 
+it's implemented. Finer grain provenance can also be collected at the datatype level.  For example, the labelmap implementation stores a mutation log for splits, merges, and cleaves, which would allow complete provenance in addition to the checkpoint-style versioning intrinsic to DVID.
 
 _Status:_ Variety of voxel types, tiles, labels, label graph, label-aware annotations, key-value, and ROI have been implemented. As an example of a simple proxy datatype, googlevoxels proxies requests between DVID and the Google BrainMaps API, taking care of OAuth2 authentication within the datatype implementation.  A key-value type that uses [IPFS](http://ipfs.io/) is planned so distributed DVIDs could share data although at a higher latency due to peer-to-peer and lookup costs.  A FUSE interface for key-value type was working but not used for last year.  Lightweight authentication and authorization support planned using something like [password-less tokens](https://passwordless.net/).
 
@@ -41,8 +31,6 @@ small, even after adding important cases like bulk loads or sequential key read/
 e.g., [Seagate's Kinetic Open Storage Platform](https://developers.seagate.com/display/KV/Kinetic+Open+Storage+Documentation+Wiki).
 As storage becomes more log structured, the key-value API becomes a more natural fit.
 
-Auto-migration of newly committed data from mutable to immutable store and concurrent reads of mutable/immutable data is on roadmap.
-
 A key part of the DVID vision is the flexibility to choose storage engines and tradeoff speed, storage capacity, and cost.  By focusing on key-value stores, we have a variety of solutions.
 
 ![Spectrum of key-value stores](https://github.com/janelia-flyem/janelia-flyem.github.com/blob/master/images/kv-store-chart.png)
@@ -52,12 +40,21 @@ other leveldb variants have been tested successfully in past:
 [Google's open source version](https://code.google.com/p/leveldb/) and
 [HyperLevelDB](https://github.com/rescrv/HyperLevelDB).
 
-[Google Cloud BigTable support was added by Ignacio Tartavull](https://github.com/janelia-flyem/dvid/pull/115) but not throughly tested. [Google Cloud Storage (similar to Amazon S3) backend was added by Steve Plaza](https://github.com/janelia-flyem/dvid/pull/121) and is currently used for [DVID Spark Services](https://github.com/janelia-flyem/DVIDSparkServices).  Use of a petabyte-capable immutable store (MongoDB for ordered indexing + Scality for object store) is being tested at Janelia.
+[Google Cloud BigTable support was added by Ignacio Tartavull](https://github.com/janelia-flyem/dvid/pull/115) but not throughly tested. [Google Cloud Storage (similar to Amazon S3) backend was added by Steve Plaza](https://github.com/janelia-flyem/dvid/pull/121) and is currently used for [DVID Spark Services](https://github.com/janelia-flyem/DVIDSparkServices).  Use of a petabyte-capable immutable store (MongoDB for ordered indexing + Scality for object store) was tested at Janelia but not used due to IOPS concerns.
 
-RocksDB and/or ForestDB support is planned. In the past, [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
+RocksDB and Badger support support are planned for Q1 2019. In the past, [Lightning MDB](http://symas.com/mdb/) and also experimental use of 
 [Bolt](https://github.com/boltdb/bolt) were tested, although neither were tuned to work as well as
 the leveldb variants.  
 
-Direct support of Seagate Kinetic drives via their [protobuf protocol](https://github.com/Seagate/kinetic-protocol) will be done if their platform reaches sufficient viability.
+DVID allows assignment of different storage engines to each data type, data instance, and the global metadata (e.g., the DAG).  This allows you to use a smaller, fast/expensive storage like SSDs for frequently mutating labels while using read-optimized, larger storage for immutable image data.  Within Janelia, we typically delegate storage of our mostly immutable grayscale (25+ TB) to Google Cloud Storage with local caching, and use high-speed NVMe SSDs to hold the rest of our data locally.
 
-DVID allows assignment of different storage engines to each data type, data instance, and the global metadata (e.g., the DAG).  This allows you to use a smaller, fast/expensive storage like SSDs for frequently mutating labels while using read-optimized, larger storage for immutable image data.
+**Denormalized Views**: DVID contains a pub/sub system where instances of some data types can subscribe to mutations in instances of other data types.  For example, a labelsz instance subscribes to either an annotation (synapses) and/or labelmap (segmentation) instances, so merges/splits/cleaves can trigger updates in all related data.  Some denormalizations are built into the data type, e.g., multiscale support in labelarray/labelmap where changes at level 0 are automatically percolated to lower-resolution levels.
+
+_Status:_ Pub/sub framework for syncing is currently used for a number of datatypes that need to be coordinated (labelblk, labelvol, labelsz, annotations).  Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented.   
+
+Deprecated: Multi-scale 3d was first introduced Oct 2016 via synced instances for each level of resolution but now is handled via all-in-one datatypes like labelmap/labelarray.  Rapid label surfaces (labelsurf) was implemented but deprecated until a production client plans to use it.
+
+**Mutation and Activity Logging**: DVID added extensive use of kafka for both activity and mutation logging.  Activity logging from kafka is processed and eventually visualized via [Kibana](https://www.elastic.co/products/kibana) where we can track DVID server performance.  Analysis-focused connectomics systems like (NeuPrint)[https://github.com/connectome-neuprint/neuPrint] can be updated by subscribing to the mutations log.
+
+_Status:_ We are still experimenting with the best way to log mutations and allow easy access to the data stream by other tools.
+
