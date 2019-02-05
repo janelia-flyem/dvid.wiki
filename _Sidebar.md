@@ -17,7 +17,7 @@ Table of Contents
     * [Google BigTable](Google-BigTable)
     * [OpenStack Swift](OpenStack-Swift)
     * [MongoDB + Scality](MongoDB---Scality-(Janelia's-KVAutobus))
-    * [DVID Store (Planned)](DVID-Store)
+    * [DAGStore (Planned)](DAGStore)
 * User's Guide
   * [Running DVID](Running-DVID)
   * [Simple Example](Simple-Example)
