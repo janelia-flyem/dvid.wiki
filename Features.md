@@ -50,7 +50,7 @@ DVID allows assignment of different storage engines to each data type, data inst
 
 **Denormalized Views**: DVID contains a pub/sub system where instances of some data types can subscribe to mutations in instances of other data types.  For example, a labelsz instance subscribes to either an annotation (synapses) and/or labelmap (segmentation) instances, so merges/splits/cleaves can trigger updates in all related data.  Some denormalizations are built into the data type, e.g., multiscale support in labelarray/labelmap where changes at level 0 are automatically percolated to lower-resolution levels.
 
-_Status:_ Pub/sub framework for syncing is currently used for a number of datatypes that need to be coordinated (labelblk, labelvol, labelsz, annotations).  Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented.   
+_Status:_ Pub/sub framework for syncing is currently used for a number of datatypes that need to be coordinated (labelblk, labelvol, labelsz, annotations).  Multi-scale 2d images in XY, XZ, YZ, and sparse volumes implemented. We now use the tarsupervoxels data type to store meshes for each supervoxel.  Skeleton representations are stored using a keyvalue instance.  
 
 Deprecated: Multi-scale 3d was first introduced Oct 2016 via synced instances for each level of resolution but now is handled via all-in-one datatypes like labelmap/labelarray.  Rapid label surfaces (labelsurf) was implemented but deprecated until a production client plans to use it.
 
