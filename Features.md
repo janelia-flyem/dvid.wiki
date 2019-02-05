@@ -27,9 +27,7 @@ key­-value stores. DVID has an abstract key­-value interface to its swappable 
 We choose a key­-value interface because (1) there are a large number of high­-performance, open­-source 
 implementations that run from embedded to clustered systems, (2) the surface area of the API is very 
 small, even after adding important cases like bulk loads or sequential key read/write, and 
-(3) novel technology tends to match key­-value interfaces, 
-e.g., [Seagate's Kinetic Open Storage Platform](https://developers.seagate.com/display/KV/Kinetic+Open+Storage+Documentation+Wiki).
-As storage becomes more log structured, the key-value API becomes a more natural fit.
+(3) novel technology tends to match key­-value interfaces.  As storage becomes more log structured, the key-value API becomes a more natural fit.
 
 A key part of the DVID vision is the flexibility to choose storage engines and tradeoff speed, storage capacity, and cost.  By focusing on key-value stores, we have a variety of solutions.
 
