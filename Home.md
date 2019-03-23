@@ -9,7 +9,7 @@ DVID is a *distributed, versioned, image-oriented dataservice* written to suppor
 visualization efforts.   It's goal is to provide:
 
 * Easily extensible *data types* that allow tailoring of access speeds, storage space, and APIs.
-* The ability to use a variety of storage systems by either creating a data type for that system or using a storage engine, currently limited to ordered key/value databases.
+* The ability to use a variety of key-value stores from local, fast embedded leveldb on a NVMe SSD to a petabyte-scale store like Google Cloud Storage.
 * A framework for thinking of distribution and versioning of data similar to distributed version 
 control systems like [git](http://git-scm.com).
 * A stable [science-driven API](https://github.com/janelia-flyem/dvid/wiki/Simple-Example#dvid-api-documentation) that can be implemented either by native DVID data types and storage engines or by proxying to other connectomics services like Google BrainMaps or OpenConnectome.
