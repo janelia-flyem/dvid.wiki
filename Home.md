@@ -53,6 +53,8 @@ C, e.g., storage engines like Leveldb and fast codecs like lz4, are embedded or 
 DVID has been tested on MacOS X, Linux (Fedora 16, CentOS 6, Ubuntu), and 
 [Windows 10+ Bash Shell](https://msdn.microsoft.com/en-us/commandline/wsl/about).  It comes out-of-the-box with an embedded leveldb for storage although you can configure other storage backends.
 
+A [web console](https://github.com/janelia-flyem/dvid-console) is available to browse the repositories and view the DAG, logs, and data instances.
+
 Command-line and HTTP API documentation can be 
 found in [help constants within packages](https://github.com/janelia-flyem/dvid/blob/master/datatype/labelvol/labelvol.go#L34) or by visiting the **/api/help**
 HTTP endpoint on a running DVID server.
