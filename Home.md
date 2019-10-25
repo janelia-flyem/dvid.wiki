@@ -4,6 +4,8 @@
 
 The best overview is the [DVID Paper](https://www.frontiersin.org/article/10.3389/fncir.2019.00005) (Jan 2019).
 
+There is a high-level description of [Data Management in Connectomics](https://www.janelia.org/project-team/flyem/blog/data-management-in-connectomics) that includes how DVID is used in the [Janelia FlyEM Team](https://www.janelia.org/project-team/flyem).
+
 DVID is a *distributed, versioned, image-oriented dataservice* written to support 
 [Janelia Research Campus's](http://www.janelia.org) brain imaging, analysis and 
 visualization efforts.   It's goal is to provide:
