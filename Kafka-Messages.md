@@ -116,3 +116,88 @@ SVSplit above is the following:
 ## keyvalue
 
 ## annotation
+
+Delta JSON structures correspond to the DeltaModifyElements type in Go:
+```
+// DeltaModifyElements is a change in the elements assigned to a label.
+// Need positions of elements because subscribers may have ROI filtering.
+type DeltaModifyElements struct {
+	Add []ElementPos
+	Del []ElementPos
+}
+
+// ElementPos describes the label and kind of an annotation, useful for synchronizing
+// changes in data to other data types like labelsz.
+type ElementPos struct {
+	Label uint64
+	Kind  uint8
+	Pos   [3]uint32
+}
+```
+
+If the "Delta" field is too large for a Kafka message, a "DataRef" with string value is written.  The DataRef is the key for the full data in the DVID blobstore API.
+
+### Merge in synced labelmap, labelarray, or labelvol instance.
+```
+{
+  "Action":     "merge",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String(),
+  "Delta":      DeltaModifyElements,
+}
+```
+
+### Cleave in synced labelmap, labelarray, or labelvol instance.
+```
+{
+  "Action":     "cleave",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String(),
+  "Delta":      DeltaModifyElements,
+}
+```
+
+### Coarse split in synced labelmap, labelarray, or labelvol instance.
+```
+{
+  "Action":     "cleave",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String(),
+  "Delta":      DeltaModifyElements,
+}
+```
+
+### Arbitrary split in synced labelmap, labelarray, or labelvol instance.
+```
+{
+  "Action":     "split",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String(),
+  "Delta":      DeltaModifyElements,
+}
+```
+
+### Changes due to block ingestion in synced labelmap, labelarray, or labelblk instance.
+```
+{
+  "Action":    "ingest-block",
+  "UUID":      string(versionuuid),
+  "Timestamp": time.Now().String(),
+  "Delta":     DeltaModifyElements,
+}
+```
+
+### Changes due to block mutation in synced labelmap, labelarray, or labelblk instance.
+```
+{
+  "Action":     "mutate-block",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String(),
+  "Delta":      DeltaModifyElements,
+}
+```
