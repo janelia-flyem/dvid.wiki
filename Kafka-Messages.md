@@ -233,7 +233,7 @@ If the "Delta" field is too large for a Kafka message, a "DataRef" with string v
 ### Coarse split in synced labelmap, labelarray, or labelvol instance.
 ```
 {
-  "Action":     "cleave",
+  "Action":     "split-coarse",
   "MutationID": uint64,
   "UUID":       string(versionuuid),
   "Timestamp":  time.Now().String(),
