@@ -174,7 +174,8 @@ SVSplit above is the following:
 
 ## keyvalue
 
-### POST /key and POST /keyvalues
+### POST /key
+### POST /keyvalues
 ```
 {
   "Action":    "postkv",
