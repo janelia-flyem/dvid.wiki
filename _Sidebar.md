@@ -25,6 +25,7 @@ Table of Contents
   * [Creating Labels](Creating-Label-Data)
   * [Keeping Track of Versions](Keeping-Track-of-Versions)
   * [Backup](Backup)
+  * [Kafka Messages](Kafka-Messages)
 * Developer's Guide
   * [How to do DVID development](How-to-do-DVID-development)
   * [Adding a New Datatype](Adding-a-new-Datatype)
