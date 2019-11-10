@@ -113,7 +113,77 @@ SVSplit above is the following:
 
 ## labelarray
 
+### POST /merge
+```
+{
+  "Action":     "merge",
+  "Target":     uint64,
+  "Labels":     []uint64,
+  "UUID":       string(versionuuid),
+  "MutationID": uint64,
+  "Timestamp":  time.Now().String()
+}
+
+{
+  "Action":     "merge-complete",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String()
+}
+```
+
+### POST /split
+```
+{
+  "Action":     "split",
+  "Target":     uint64,
+  "NewLabel":   uint64,
+  "Split":      string,
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String()
+}
+
+{
+  "Action":     "split-complete",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String(),
+}
+```
+
+### POST /split-coarse
+```
+{
+  "Action":     "splitcoarse",
+  "Target":     uint64,
+  "NewLabel":   uint64,
+  "Split":      string,
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String()
+}
+
+{
+  "Action":     "splitcoarse-complete",
+  "MutationID": uint64,
+  "UUID":       string(versionuuid),
+  "Timestamp":  time.Now().String(),
+}
+```
+
 ## keyvalue
+
+### POST /key and POST /keyvalues
+```
+{
+  "Action":    "postkv",
+  "Key":       string,
+  "Bytes":     len(data),
+  "UUID":      string(uuid),
+  "Timestamp": time.Now().String()
+}
+```
 
 ## annotation
 
