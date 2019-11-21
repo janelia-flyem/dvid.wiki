@@ -134,7 +134,9 @@ Download a
 You can either clone it using git or use the "Download ZIP" button on the right.  Once you've downloaded
 that 250 x 250 x 250 grayscale volume, enter the following:
 
-    % dvid node c7 grayscale load 100,100,2600 "/path/to/sample/*.png"
+    % dvid node c7 grayscale load 100,100,2600 "/absolute/path/to/sample/*.png"
+
+While you can use relative paths here, note that they are relative to the current working directory of the DVID *server* process, not the working directory of the DVID process sending the `load` command.
 
 ### Viewing data using a browser
 
