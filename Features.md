@@ -31,7 +31,7 @@ small, even after adding important cases like bulk loads or sequential key read/
 
 A key part of the DVID vision is the flexibility to choose storage engines and tradeoff speed, storage capacity, and cost.  By focusing on key-value stores, we have a variety of solutions.
 
-![Spectrum of key-value stores](https://github.com/janelia-flyem/janelia-flyem.github.com/blob/master/images/kv-store-chart.png)
+![Spectrum of key-value stores](https://github.com/janelia-flyem/janelia-flyem.github.com/blob/master/images/flexible-storage.png)
 
 _Status:_ Currently built with [Basho-tuned leveldb](https://github.com/basho/leveldb) and
 other leveldb variants have been tested successfully in past:
