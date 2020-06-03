@@ -4,6 +4,8 @@ But before we load the images, we need to create the data instances that will ho
 
 ## Creating label data instances
 
+Note: This example needs to be updated to use the more advanced labelmap datatype, which combines both labelblk and labelvol functionality.  It's used for all of FlyEM's supervoxel-oriented segmentation data while labelblk/labelvol was an earlier system.
+
 To create a data instance to hold a volume of data where each voxel could be a different label, use the *labelblk* data type.  You can do it like this:
 
     % dvid repo c7 new labelblk labels
@@ -29,8 +31,8 @@ We POST a JSON message to the *labels* sync endpoint telling that data instance 
 
 ## Loading Label Data
 
-Label data is commonly ingested from a series of RGBA-encoded images.  An example:
+Label data is commonly ingested from a series of RGBA-encoded images where we assume each pixel label is 64 bit little-endian and is broken up across 16-bit RGBA values.  An example:
 
     % dvid node c7 labels load 0,0,0 /path/to/labels/*.png
 
-The above command loads a sequence of PNG images into the "labels" labelblk instance created above, where the first PNG loaded has top left corner at (0,0,0), the second PNG has top left corner at (0,0,1), etc.
+The above command loads a sequence of PNG images into the "labels" labelblk instance created above, where the first PNG loaded has top left corner at (0,0,0), the second PNG has top left corner at (0,0,1), etc.  Since our research group primarily works with large (TB+) image volumes, we really use the command-line ingestion as above but use scripts that target the HTTP ingestion endpoints.  (More on this when we release the python library.)
