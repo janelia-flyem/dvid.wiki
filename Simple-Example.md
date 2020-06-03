@@ -69,7 +69,7 @@ The first help page describes the most basic HTTP commands like creating a repo,
 
 For the rest of this simple example, we will use dvid on a command line rather than the HTTP API.  Certain features like deleting a repo or data instance can only be accessed via the command line at this time.  Rather than clutter the commands with server ports like `-rpc=:7001`, we assume that a DVID server is running on the default ports (HTTP 8000, RPC 8001), so we can omit the `rpc` specification from dvid commands.
 
-After we introduce an authentication/authorization system into DVID, we'll add a HTTP-only simple example page.
+Note that this is a toy example and that for real production use, we always use scripts that target the HTTP endpoints, particularly for ingestion of data.  After we introduce an authentication/authorization system into DVID, we'll add a HTTP-only simple example page.
 
 ### Create a new repository (repo)
 
