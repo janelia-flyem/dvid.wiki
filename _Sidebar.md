@@ -12,7 +12,6 @@ Table of Contents
   * [Configuring DVID](Configuring-DVID)
   * Storage Backends
     * [Basho-tuned LevelDB](Basho-Leveldb)
-    * [RocksDB](RocksDB)
     * [Google Cloud Storage](Google-Cloud-Storage)
     * [Google BigTable](Google-BigTable)
     * [OpenStack Swift](OpenStack-Swift)
