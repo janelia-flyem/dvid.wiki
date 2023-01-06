@@ -12,6 +12,7 @@ Table of Contents
   * [Configuring DVID](Configuring-DVID)
   * Storage Backends
     * [Basho-tuned LevelDB](Basho-Leveldb)
+    * [Badger embedded Go-language database](Badger)
     * [Google Cloud Storage](Google-Cloud-Storage)
     * [Google BigTable](Google-BigTable)
     * [OpenStack Swift](OpenStack-Swift)
