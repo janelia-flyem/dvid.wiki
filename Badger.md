@@ -1,0 +1,1 @@
+As of 2021, we've used the embedded [Go language Badger database](https://github.com/dgraph-io/badger) for data that tends to have more random reads/writes, so data like meshes and annotations.
