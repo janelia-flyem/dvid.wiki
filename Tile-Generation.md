@@ -1,3 +1,5 @@
+Note: This example is among the first docs produced and reflected early usage. For most modern large-scale reconstructions, we export grayscale to [neuroglancer precomputed](https://github.com/google/neuroglancer/tree/master/src/datasource/precomputed) or N5 and serve off those static files, usually in cloud storage. DVID can serve as a proxy to grayscale stored as neuroglancer precomputed volumes. Local storage is mostly used for the highly mutable data like segmentation, meshes, and annotations.
+
 Once you have ingested a `grayscale` image volume (uint8blk type), you can create an instance of the `imagetile` type and generate multi-scale tiles.  We could call this quadtree generation but you can specify different resolutions at each scale so it may not be exactly a reduction by 2 along each dimension as you increase scale.
 
 ### Specify the multi-scale resolutions
