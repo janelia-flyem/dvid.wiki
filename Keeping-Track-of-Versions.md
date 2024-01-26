@@ -8,6 +8,8 @@ DVID might superficially seem similar to git with its hash-based UUIDs and a DAG
 
 - To continue with the current branch (which by default is "master"), use the `/newversion` endpoint to create a new child.  To create an entirely new branch from a locked parent node, use the `/branch` endpoint.
 
+- DVID allows you to set a UUID to provide some meaning to the identifier. This power should be done in moderation and for special versions like `v1.0`. We recommend locking a version that will be exported and then using `branch` and an explicit UUID (e.g., `v1.0`) that will then be locked. This allows you to make additional modifications off that "release" branch for `v1.0` without disrupting the main branch.
+
 Here are the pertinent endpoints for versioning and is part of what you'd see when asking for API help by calling `http://my-dvid-server/api/help`:
 
 ```
