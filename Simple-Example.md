@@ -128,6 +128,8 @@ use the "load local" command described in the help response.
 
 ### Loading some sample data
 
+Note: For real uses of DVID at the scale of most reconstructions, we highly recommend writing scripts to ingest data via the HTTP API. For the purposes of this tutorial, this simpler ingestion approach is used to add an image volume.
+
 Download a 
 [small stack of grayscale images from github](https://github.com/janelia-flyem/sample-grayscale).
 
