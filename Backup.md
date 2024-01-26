@@ -1,15 +1,17 @@
 If using the current default `Badger` backend, you can do online backups so never have to shutdown DVID. This works well for us and it's easy to make this a cron job so you can do incremental updates to some archival disk storage.  Here's an example of a script that copies the mutation logs (both JSON and protobuf) and separate databases we use for metadata, labelmaps, meshes, and then everything else. 
 
 ```
-# should be done on older backup before copy just to minimize the rsync times.
+# preferably done on older backup just to minimize the rsync times.
 # see: https://dgraph.io/docs/badger/get-started/#database-backup
 
 set -o history
 set -o histexpand
 
+# backup the mutation logs in JSON and protobuf formats
 rsync -av --delete /data1/mutlogs/aso-json/ /data2/backups/aso/mutlogs-json
 rsync -av --delete /data1/mutlogs/aso/ /data2/backups/aso/mutlogs
 
+# online backup of Badger database directories
 rsync -av --delete /data1/dbs/aso/metadata /data2/backups/aso
 while !! | grep -q "(MANIFEST\|\.sst)$"; do :; done
 
