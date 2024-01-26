@@ -1,4 +1,4 @@
-Depending on which embedded database you chose, you could use `dvid-backup` or just `rsync` directly on the database directory. If using the current default `Badger` backend, you can do online backups so never have to shutdown DVID. This works well for us and it's easy to make this a cron job so you can do incremental updates to some archival disk storage.  Here's an example of a script that copies the mutation logs (both JSON and protobuf) and separate databases we use for metadata, labelmaps, meshes, and then everything else. 
+If using the current default `Badger` backend, you can do online backups so never have to shutdown DVID. This works well for us and it's easy to make this a cron job so you can do incremental updates to some archival disk storage.  Here's an example of a script that copies the mutation logs (both JSON and protobuf) and separate databases we use for metadata, labelmaps, meshes, and then everything else. 
 
 ```
 # should be done on older backup before copy just to minimize the rsync times.
