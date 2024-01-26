@@ -1,4 +1,10 @@
-The [basho-tuned leveldb embedded database](https://github.com/basho/leveldb) is currently the default storage backend for DVID.  During a DVID build, the leveldb code is compiled and linked with the DVID Go language code.
+The [basho-tuned leveldb embedded database](https://github.com/basho/leveldb) was the old storage backend for DVID but was deprecated in favor of Badger, which has a much larger following and updates.
+
+
+***
+  
+
+During a DVID build, the leveldb code is compiled and linked with the DVID Go language code.
 
 The various leveldb options are set in the basholeveldb driver under the **storage** package.
 
