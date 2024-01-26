@@ -2,6 +2,8 @@
 
 **Status: In production use at Janelia.  See [wiki page for outside lab use of DVID](State-of-DVID-for-External-Use).**
 
+Note that this wiki is a mixture of older advice with some sections being updated for modern use. This documentation will eventually be selectively copied to https://dvid.io.
+
 The best overview is the [DVID Paper](https://www.frontiersin.org/article/10.3389/fncir.2019.00005) (Jan 2019).
 
 There is a high-level description of [Data Management in Connectomics](https://www.janelia.org/project-team/flyem/blog/data-management-in-connectomics) that includes how DVID is used in the [Janelia FlyEM Team](https://www.janelia.org/project-team/flyem).
