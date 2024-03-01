@@ -21,6 +21,7 @@ Table of Contents
 * User's Guide
   * [Running DVID](Running-DVID)
   * [Simple Example](Simple-Example)
+  * [Large-scale (normal) Ingestion](Example-of-Normal-Large‐Scale-Ingestion)
   * [Tile Generation](Tile-Generation)
   * [Creating Labels](Creating-Label-Data)
   * [Keeping Track of Versions](Keeping-Track-of-Versions)
